@@ -1,0 +1,19 @@
+# Remote Linux X11 CUA provider. Enable official CUA runtime, replace the
+# Windows remote row if that bundle is also installed, and insert this
+# provider inside the cua-runtime group.
+- id: ui-cua
+  disabled: false
+  config:
+    enabled: true
+- id: cua-windows
+  disabled: true
+- id: dxw-cua-remote
+  disabled: true
+- id: cua-runtime
+  insert:
+    - id: dxw-cua-linux
+      name: '@dxw/dsh-cua-linux'
+      inject: [cuaEnabled]
+      config:
+        agentPreset: ptc
+        helperPath: "/usr/local/bin/dsh-remote-cua-linux"

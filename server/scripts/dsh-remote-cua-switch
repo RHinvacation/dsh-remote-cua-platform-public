@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+/*
+ * Root-only switch for a DSH profile: select the remote CUA provider
+ * (windows | linux) in that Linux user's web profile. Both provider packages
+ * stay installed; the exclusive computerUse provider is selected by the bundle
+ * list (the selected provider row is placed right before the guard bundle).
+ *
+ * Usage:
+ *   dsh-remote-cua-switch status [linux-user]
+ *   dsh-remote-cua-switch windows|linux [linux-user]
+ *
+ * The second argument defaults to "dsh" (admin) for backward compatibility.
+ * Examples:
+ *   dsh-remote-cua-switch linux
+ *   dsh-remote-cua-switch windows dsh_8ff6753c
+ */
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const cp = require('node:child_process');
+const W = '@dxw/dsh-cua-remote';
+const L = '@dxw/dsh-cua-linux';
+const GUARD = '@dxw/dsh-models-settings';
+const W_SRC = '/opt/dsh-remote-cua/dsh-cua-remote';
+const L_SRC = '/opt/dsh-remote-cua/dsh-cua-linux';
+
+if (typeof process.getuid !== 'function' || process.getuid() !== 0) { console.error('must be run as root'); process.exit(1); }
+const cmd = process.argv[2] || 'status';
+const targetUser = process.argv[3] || 'dsh';
+if (!/^[a-z_][a-z0-9_.-]{0,31}$/.test(targetUser)) { console.error('invalid linux user'); process.exit(2); }
+const pw = fs.readFileSync('/etc/passwd', 'utf8').split('\n').map((l) => l.split(':')).find((p) => p[0] === targetUser);
+if (!pw || !pw[5] || !fs.existsSync(pw[5])) { console.error('linux user or home not found:', targetUser); process.exit(2); }
+const home = pw[5];
+const profileDir = path.join(home, '.dsh', 'profiles', 'web');
+const p = path.join(profileDir, 'package.json');
+if (!fs.existsSync(p)) { console.error('profile not found:', p); process.exit(2); }
+const st = fs.statSync(profileDir);
+function read() { return JSON.parse(fs.readFileSync(p, 'utf8')); }
+function lchownSafe(target, uid, gid) {
+  try { fs.lchownSync(target, uid, gid); } catch (_) { try { fs.chownSync(target, uid, gid); } catch (_) {} }
+}
+function ensureLink(mod, src) {
+  const d = path.join(profileDir, 'node_modules', '@dxw');
+  fs.mkdirSync(d, { recursive: true });
+  const link = path.join(d, path.basename(mod));
+  try { fs.lstatSync(link); fs.unlinkSync(link); } catch (_) {}
+  fs.symlinkSync(src, link, 'dir');
+  lchownSafe(link, st.uid, st.gid);
+}
+const j = read();
+const bundles = Array.isArray(j.dsh?.profile?.bundles) ? j.dsh.profile.bundles : [];
+if (cmd === 'status') {
+  console.log(`user=${targetUser} linux=${bundles.includes(L)} windows=${bundles.includes(W)} profile=${profileDir}`);
+  process.exit(0);
+}
+if (!['windows', 'linux'].includes(cmd)) { console.error('usage: dsh-remote-cua-switch windows|linux|status [linux-user]'); process.exit(2); }
+j.dependencies = j.dependencies || {};
+j.dependencies[W] = 'link:' + W_SRC;
+j.dependencies[L] = 'link:' + L_SRC;
+j.dsh = j.dsh || {}; j.dsh.profile = j.dsh.profile || {};
+const next = bundles.filter((x) => x !== W && x !== L && x !== GUARD);
+const hasGuard = bundles.includes(GUARD);
+next.push(cmd === 'linux' ? L : W);
+if (hasGuard) next.push(GUARD);
+j.dsh.profile.bundles = next;
+fs.writeFileSync(p, JSON.stringify(j, null, 2) + '\n');
+lchownSafe(p, st.uid, st.gid);
+ensureLink(W, W_SRC); ensureLink(L, L_SRC);
+if (targetUser === 'dsh') {
+  cp.spawnSync('systemctl', ['restart', 'dsh-web'], { stdio: 'inherit' });
+} else {
+  // Only restart an already-running user instance; inactive instances read the profile on next start.
+  const active = cp.spawnSync('systemctl', ['is-active', `dsh-user@${targetUser}`], { stdio: ['ignore', 'pipe', 'ignore'] });
+  if (active.stdout && String(active.stdout).trim() === 'active') {
+    cp.spawnSync('systemctl', ['restart', `dsh-user@${targetUser}`], { stdio: 'inherit' });
+  } else {
+    console.log(`user instance dsh-user@${targetUser} is not running; change will apply on next start`);
+  }
+}
+console.log(`active remote CUA provider for ${targetUser}: ${cmd}`);

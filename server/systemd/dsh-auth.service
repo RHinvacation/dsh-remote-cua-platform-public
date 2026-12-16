@@ -1,0 +1,14 @@
+[Unit]
+Description=DSH auth gateway
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/node /root/dsh-auth/server.js
+Restart=always
+RestartSec=3
+Environment=DSH_AUTH_DIR=/root/dsh-auth
+Environment=DSH_AUTH_PORT=8082
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,103 @@
+#!/usr/bin/env node
+/*
+ * Linux-side stdio proxy used as helperPath by the remote Windows CUA provider.
+ * Bridges the official helper protocol (readiness frame, stdin/stdout pipes)
+ * over the loopback device gateway to the paired private PC's green bridge.
+ * Model keys never appear here; this process only carries CUA protocol bytes.
+ */
+'use strict';
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const WS = require('/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/ws');
+
+function fail(msg) {
+  try { process.stderr.write('dsh-remote-cua: ' + msg + '\n'); } catch (_) {}
+  process.exit(1);
+}
+
+let cfg;
+try {
+  const dshHome = process.env.DSH_HOME || path.join(os.homedir(), '.dsh');
+  const cfgPath = path.join(dshHome, 'remote-cua.json');
+  cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+  if (!cfg || typeof cfg.gateway !== 'string' || typeof cfg.token !== 'string') throw new Error('gateway/token missing');
+} catch (e) {
+  fail('missing or invalid remote-cua.json: ' + (e && e.message));
+}
+
+let ws;
+try {
+  const base = cfg.gateway;
+  const sep = base.includes('?') ? '&' : '?';
+  const device = cfg.device || process.env.DSH_REMOTE_CUA_DEVICE || 'win-lab';
+  const url = base + sep + 'device=' + encodeURIComponent(device) + '&token=' + encodeURIComponent(cfg.token);
+  ws = new WS(url, { handshakeTimeout: 15000, perMessageDeflate: false });
+} catch (e) {
+  fail('gateway connect failed: ' + (e && e.message));
+}
+
+let gotExit = false;
+let started = false;
+const pendingStdin = [];
+let stdinEnded = false;
+function sendStdin(chunk) {
+  try { ws.send(JSON.stringify({ type: 'stdin', data: Buffer.from(chunk).toString('base64') })); } catch (_) {}
+}
+
+ws.on('open', () => {
+  started = true;
+  ws.send(JSON.stringify({ type: 'exec', args: process.argv.slice(2) }));
+  // The official provider may write its hello frame immediately after spawn,
+  // before this outbound WebSocket finishes connecting. Preserve order.
+  for (const chunk of pendingStdin) sendStdin(chunk);
+  pendingStdin.length = 0;
+  if (stdinEnded) { try { ws.send(JSON.stringify({ type: 'stdin-end' })); } catch (_) {} }
+});
+
+ws.on('message', (raw) => {
+  let m;
+  try { m = JSON.parse(raw.toString()); } catch (_) { return; }
+  if (!m || typeof m.type !== 'string') return;
+  if (m.type === 'stdout' && typeof m.data === 'string') {
+    process.stdout.write(Buffer.from(m.data, 'base64'));
+  } else if (m.type === 'stderr' && typeof m.data === 'string') {
+    process.stderr.write(Buffer.from(m.data, 'base64'));
+  } else if (m.type === 'exit') {
+    gotExit = true;
+    const code = typeof m.code === 'number' ? m.code : 1;
+    const finish = () => { try { ws.close(); } catch (_) {} process.exit(code); };
+    if (process.stdout.writableLength > 0) process.stdout.write('', finish); else finish();
+  } else if (m.type === 'error') {
+    gotExit = true;
+    try { process.stderr.write('dsh-remote-cua: ' + (m.message || 'gateway error') + '\n'); } catch (_) {}
+    try { ws.close(); } catch (_) {}
+    process.exit(1);
+  }
+});
+
+ws.on('error', (e) => {
+  if (!gotExit) { gotExit = true; fail('gateway websocket error: ' + (e && e.message)); }
+});
+
+ws.on('close', () => {
+  if (!gotExit) {
+    try { process.stderr.write('dsh-remote-cua: gateway closed before helper exit\n'); } catch (_) {}
+    process.exit(1);
+  }
+});
+
+process.stdin.on('data', (chunk) => {
+  if (ws.readyState === WS.OPEN) sendStdin(chunk);
+  else if (ws.readyState === WS.CONNECTING) pendingStdin.push(chunk);
+});
+process.stdin.on('end', () => {
+  stdinEnded = true;
+  if (ws.readyState === WS.OPEN) { try { ws.send(JSON.stringify({ type: 'stdin-end' })); } catch (_) {} }
+});
+process.stdin.on('error', () => {});
+process.on('SIGTERM', () => {
+  try { if (ws.readyState === WS.OPEN) ws.send(JSON.stringify({ type: 'close' })); } catch (_) {}
+  setTimeout(() => process.exit(0), 100).unref();
+});
+process.on('SIGINT', () => process.emit('SIGTERM'));

@@ -1,0 +1,7 @@
+{
+  "gateway": "wss://dsh.your-domain.example/device-gw",
+  "device": "my-linux-pc",
+  "token": "REPLACE_WITH_PAIRING_TOKEN_FROM_dsh-remote-cua-admin_add",
+  "display": ":0",
+  "xauthority": "/home/REPLACE_WITH_YOUR_USERNAME/.Xauthority"
+}

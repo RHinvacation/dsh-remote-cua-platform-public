@@ -1,0 +1,113 @@
+#!/usr/bin/env node
+/*
+ * Root-only pairing / revocation utility for DSH Remote CUA.
+ * Usage:
+ *   dsh-remote-cua-admin list
+ *   dsh-remote-cua-admin add <device-id> <owner-email> <linux-username> [--force] [--linux]
+ *   dsh-remote-cua-admin revoke <device-id>
+ *
+ * Adding prints the pairing token ONCE for typing into the PC bridge config.
+ * The cloud registry stores only its SHA-256. Revocation restarts the loopback
+ * gateway, immediately dropping that PC's outbound connection and all jobs.
+ */
+'use strict';
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const cp = require('node:child_process');
+
+const FILE = process.env.DSH_REMOTE_CUA_DEVICES || '/etc/dsh-remote-cua/devices.json';
+if (typeof process.getuid !== 'function' || process.getuid() !== 0) {
+  console.error('dsh-remote-cua-admin must be run as root');
+  process.exit(1);
+}
+function load() {
+  try { const j = JSON.parse(fs.readFileSync(FILE, 'utf8')); return (j && j.devices && typeof j.devices === 'object') ? j.devices : {}; }
+  catch (_) { return {}; }
+}
+function save(devices) {
+  fs.mkdirSync(path.dirname(FILE), { recursive: true, mode: 0o700 });
+  const tmp = FILE + '.tmp-' + process.pid;
+  fs.writeFileSync(tmp, JSON.stringify({ devices }, null, 2) + '\n', { mode: 0o600 });
+  fs.renameSync(tmp, FILE);
+  try { fs.chownSync(FILE, 0, 0); fs.chmodSync(FILE, 0o600); } catch (_) {}
+}
+function restartGateway() {
+  const r = cp.spawnSync('systemctl', ['restart', 'dsh-remote-cua-gateway'], { stdio: 'inherit' });
+  if (r.status !== 0) { console.error('warning: gateway restart failed; restart it manually'); }
+}
+function validId(id) { return /^[a-z0-9][a-z0-9._-]{1,47}$/i.test(id); }
+function hashToken(token) { return crypto.createHash('sha256').update(token).digest('hex'); }
+
+const [cmd, ...args] = process.argv.slice(2);
+if (cmd === 'list') {
+  const d = load();
+  const ids = Object.keys(d).sort();
+  if (!ids.length) { console.log('(no paired devices)'); process.exit(0); }
+  for (const id of ids) {
+    const r = d[id] || {};
+    console.log(`${id}\tenabled=${r.enabled !== false}\towner=${r.owner || '?'}\tlinuxUser=${r.linuxUser || '?'}\tkeyId=${String(r.tokenHash || '').slice(0, 12)}`);
+  }
+  process.exit(0);
+}
+if (cmd === 'add') {
+  const [id, owner, linuxUser] = args;
+  if (!id || !owner || !linuxUser || owner.startsWith('--') || linuxUser.startsWith('--')) { console.error('usage: add <device-id> <owner-email> <linux-username> [--force] [--linux]'); process.exit(2); }
+  const linuxMode = args.includes('--linux');
+  if (!validId(id)) { console.error('invalid device id (letters digits . _ - only)'); process.exit(2); }
+  if (!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(owner)) { console.error('invalid owner email'); process.exit(2); }
+  if (!/^[a-z_][a-z0-9_.-]{0,31}$/.test(linuxUser)) { console.error('invalid linux username'); process.exit(2); }
+  const pw = fs.readFileSync('/etc/passwd', 'utf8').split('\n').map(l => l.split(':')).find(p => p[0] === linuxUser);
+  if (!pw || !pw[5] || pw[5] === '/' || !fs.existsSync(pw[5])) { console.error('linux user or home not found:', linuxUser); process.exit(2); }
+  const home = pw[5];
+  const d = load();
+  if (Object.hasOwn(d, id)) { console.error('device id already exists; revoke it first or choose another id'); process.exit(2); }
+  const dshHome = path.join(home, '.dsh');
+  const cfgPath = path.join(dshHome, linuxMode ? 'remote-cua-linux.json' : 'remote-cua.json');
+  const token = crypto.randomBytes(32).toString('hex');
+  d[id] = { owner, linuxUser, tokenHash: hashToken(token), enabled: true, createdAt: new Date().toISOString() };
+  save(d);
+  // Root-only secret store lets the admin UI switch this account between multiple paired PCs without rotating tokens.
+  try {
+    const secretsFile = process.env.DSH_REMOTE_CUA_SECRETS || '/etc/dsh-remote-cua/token-secrets.json';
+    let tokens = {};
+    try { const j = JSON.parse(fs.readFileSync(secretsFile, 'utf8')); if (j && j.tokens && typeof j.tokens === 'object') tokens = j.tokens; } catch (_) {}
+    // Backfill the token of the device that is currently configured for this Linux user before writing a new one.
+    for (const oldName of ['remote-cua.json', 'remote-cua-linux.json']) {
+      try { const old = JSON.parse(fs.readFileSync(path.join(dshHome, oldName), 'utf8')); if (old && old.device && old.token && !tokens[old.device]) tokens[old.device] = old.token; } catch (_) {}
+    }
+    tokens[id] = token;
+    fs.mkdirSync(path.dirname(secretsFile), { recursive: true, mode: 0o700 });
+    const stmp = secretsFile + '.tmp-' + process.pid;
+    fs.writeFileSync(stmp, JSON.stringify({ tokens }, null, 2) + '\n', { mode: 0o600 });
+    fs.renameSync(stmp, secretsFile);
+    try { fs.chownSync(secretsFile, 0, 0); fs.chmodSync(secretsFile, 0o600); } catch (_) {}
+  } catch (e) { console.error('warning: could not update token secret store:', e.message); }
+  fs.mkdirSync(dshHome, { recursive: true });
+  fs.writeFileSync(cfgPath, JSON.stringify({ gateway: 'ws://127.0.0.1:9444/provider', device: id, token }, null, 2) + '\n', { mode: 0o600 });
+  try { fs.chownSync(cfgPath, Number(pw[2]), Number(pw[3])); fs.chmodSync(cfgPath, 0o600); } catch (e) { console.error('warning: could not set config ownership:', e.message); }
+  restartGateway();
+  console.log('Device added:', id, 'owner:', owner, 'linuxUser:', linuxUser);
+  console.log('Provider config written:', cfgPath);
+  console.log('PAIRING_TOKEN (shown once; enter on the PC bridge config):');
+  console.log(token);
+  if (linuxMode) console.log('Linux provider selected: after pairing, run `dsh-remote-cua-switch linux ' + linuxUser + '` if that profile is not already using the Linux provider.');
+  console.log('Next: put the token into the PC bridge config, start the bridge, then restart that user\'s DSH instance so its CUA runtime reconnects.');
+  process.exit(0);
+}
+if (cmd === 'revoke') {
+  const [id] = args;
+  if (!id) { console.error('usage: revoke <device-id>'); process.exit(2); }
+  const d = load();
+  if (!Object.hasOwn(d, id)) { console.error('unknown device:', id); process.exit(2); }
+  d[id].enabled = false;
+  d[id].revokedAt = new Date().toISOString();
+  save(d);
+  restartGateway();
+  console.log('Device revoked:', id);
+  console.log('Gateway restarted; its connection and jobs were dropped. Restart the DSH instance to clear local runtime handles.');
+  process.exit(0);
+}
+console.error('usage: dsh-remote-cua-admin list | add <device-id> <owner-email> <linux-username> | revoke <device-id>');
+process.exit(2);

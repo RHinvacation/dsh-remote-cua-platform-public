@@ -1,0 +1,38 @@
+{
+  "name": "@dxw/dsh-cua-remote",
+  "description": "Remote Windows CUA via official dsh-cua-windows helper and a green outbound bridge",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "zod": "4.6.6",
+    "@deepseek-ai/dsh-cua": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.2",
+    "@deepseek-ai/schemastery": "~3.20.0",
+    "@deepseek-ai/dsh-native-command": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-atomic-write": "0.3.0-rc.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0",
+    "@deepseek-ai/dsh-computer-use": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-system-prompt": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-agent": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-subprocess": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-user-questions": "0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml"
+  ]
+}

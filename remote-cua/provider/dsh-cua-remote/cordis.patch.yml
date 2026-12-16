@@ -1,0 +1,18 @@
+# Remote Windows CUA on the Linux control plane:
+# enable official CUA runtime, keep the official Windows provider disabled, and
+# insert our remote provider inside the cua-runtime group so it shares the
+# group's service scope with the computerUse registry.
+- id: ui-cua
+  disabled: false
+  config:
+    enabled: true
+- id: cua-windows
+  disabled: true
+- id: cua-runtime
+  insert:
+    - id: dxw-cua-remote
+      name: '@dxw/dsh-cua-remote'
+      inject: [cuaEnabled]
+      config:
+        agentPreset: ptc
+        helperPath: "/usr/local/bin/dsh-remote-cua-windows"

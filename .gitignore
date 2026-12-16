@@ -1,0 +1,58 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.vite/
+.cache/
+*.tsbuildinfo
+
+# 运行时密钥与配置（仓库只保留 *.example.json / 占位模板）
+bridge.json
+**/bridge.json
+!**/bridge.example.json
+secret.key
+db.json
+smtp.json
+pgpass.txt
+otp.log
+invite.txt
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 日志、临时文件、历史备份
+*.log
+*.bak
+*.bak.*
+*.orig
+*.tmp
+*.pid
+*.swp
+.DS_Store
+Thumbs.db
+tmp/
+backups/
+backup-*/
+
+# 二进制与发布包（发布物由各模块自行构建）
+*.exe
+*.dll
+*.so
+*.dylib
+*.tar.gz
+*.tgz
+*.zip
+remote-cua/bridge/payload/
+remote-cua/dist/
+remote-cua/linux/research/
+remote-cua/linux/evidence/
+deploy/windows/installer/payload/
+deploy/windows/installer/dist/
+
+# 本地覆盖
+.idea/
+.vscode/
+*.local

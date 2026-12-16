@@ -1,0 +1,40 @@
+[Unit]
+Description=DeepSeek Harness (per-user instance %i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+Group=%i
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=HOME=/home/%i
+EnvironmentFile=-/etc/dsh/keys/%i.env
+WorkingDirectory=/home/%i
+ExecStart=/usr/local/bin/dsh-user-run.sh %i
+Restart=on-failure
+RestartSec=3
+
+# ---- 资源上限（4G 机器，2 个实例）----
+MemoryMax=512M
+MemoryHigh=420M
+CPUQuota=60%
+TasksMax=256
+
+# ---- 沙箱：实例之间、实例与系统之间互相不可见 ----
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/%i
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

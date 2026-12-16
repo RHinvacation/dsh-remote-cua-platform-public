@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" id="tc">
+<meta name="description" content="DeepSeek 官方开源项目导航：47 个仓库，6 个分类，支持搜索与浅色/深色主题。">
+<script>
+  (function () {
+    var d = document.documentElement, m = 'auto';
+    try {
+      var s = localStorage.getItem('nav-theme');
+      if (s === 'light' || s === 'dark' || s === 'auto') m = s;
+    } catch (e) {}
+    if (m === 'auto') {
+      var preset = d.getAttribute('data-theme');
+      if (preset === 'light' || preset === 'dark') m = preset;
+    }
+    if (m === 'auto') d.removeAttribute('data-theme');
+    else d.setAttribute('data-theme', m);
+    var eff = m === 'auto'
+      ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : m;
+    d.setAttribute('data-theme-mode', m);
+    d.setAttribute('data-eff', eff);
+  })();
+</script>
+<title>DeepSeek 开源项目导航</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#ffffff;
+    --fg:#1d1d1f;
+    --fg2:#6e6e73;
+    --fg3:#a1a1a6;
+    --line:#e8e8ed;
+    --line2:#f0f0f2;
+    --hover:#f5f5f7;
+    --field:#ffffff;
+    --field-line:#d2d2d7;
+    --mono-bg:#ececf1;
+    --mono-fg:#6e6e73;
+    --sb:rgba(0,0,0,.20);
+    --sb-hover:rgba(0,0,0,.38);
+    --inv:none;
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --bg:#0c0c0d;
+    --fg:#f5f5f7;
+    --fg2:#a1a1a6;
+    --fg3:#7c7c80;
+    --line:#262629;
+    --line2:#1c1c1e;
+    --hover:#171719;
+    --field:#131315;
+    --field-line:#2c2c2e;
+    --mono-bg:#212124;
+    --mono-fg:#a1a1a6;
+    --sb:rgba(255,255,255,.17);
+    --sb-hover:rgba(255,255,255,.32);
+    --inv:invert(1);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --bg:#0c0c0d;
+      --fg:#f5f5f7;
+      --fg2:#a1a1a6;
+      --fg3:#7c7c80;
+      --line:#262629;
+      --line2:#1c1c1e;
+      --hover:#171719;
+      --field:#131315;
+      --field-line:#2c2c2e;
+      --mono-bg:#212124;
+      --mono-fg:#a1a1a6;
+      --sb:rgba(255,255,255,.17);
+      --sb-hover:rgba(255,255,255,.32);
+      --inv:invert(1);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+
+  /* scrollbar */
+  html{
+    scrollbar-width:thin;
+    scrollbar-color:var(--sb) transparent;
+  }
+  ::-webkit-scrollbar{width:11px;height:11px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{
+    background:var(--sb);
+    border:3px solid transparent;
+    background-clip:content-box;
+    border-radius:999px;
+  }
+  ::-webkit-scrollbar-thumb:hover{
+    background:var(--sb-hover);
+    border:3px solid transparent;
+    background-clip:content-box;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1320px;margin:0 auto;padding:36px 28px 64px}
+
+  .head{}
+  .topbar{
+    display:flex;align-items:baseline;gap:14px;
+    padding-bottom:0;
+  }
+  .brand{font-size:15px;font-weight:600;letter-spacing:0}
+  .brand span{font-weight:400;color:var(--fg3);font-size:12px;margin-left:8px}
+  .stamp{margin-left:auto;color:var(--fg3);font-size:12px}
+  /* 账号区 */
+  .acct .act.on{color:var(--fg);border-color:var(--line-2,#d2d2d7)}
+  .acct{display:flex;align-items:center;gap:6px;font-size:12px;margin-left:10px}
+  .acct[hidden]{display:none}
+  .acct .who{
+    color:var(--fg2);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .acct a.act{
+    color:var(--fg3);text-decoration:none;padding:3px 8px;border-radius:6px;
+    border:1px solid var(--line);transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .acct a.act:hover{background:var(--hover);color:var(--fg);border-color:var(--fg3)}
+  .acct a.act[hidden]{display:none}
+  .theme-btn{
+    flex:0 0 auto;align-self:center;
+    position:relative;
+    width:26px;height:26px;margin-left:2px;padding:0;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:transparent;border:0;border-radius:7px;
+    color:var(--fg3);cursor:pointer;
+    transition:background .15s ease,color .15s ease;
+  }
+  .theme-btn:hover{background:var(--hover);color:var(--fg)}
+  .theme-btn:focus-visible{outline:2px solid var(--fg3);outline-offset:2px}
+  .theme-btn svg{display:none}
+  .theme-btn .dot{
+    display:none;position:absolute;right:2px;bottom:3px;
+    width:4px;height:4px;border-radius:50%;
+    background:currentColor;opacity:.6;
+  }
+  /* 图标始终等于“当前生效主题” */
+  html[data-theme-mode="light"] .theme-btn .i-light,
+  html[data-theme-mode="auto"][data-eff="light"] .theme-btn .i-light{display:block}
+  html[data-theme-mode="dark"] .theme-btn .i-dark,
+  html[data-theme-mode="auto"][data-eff="dark"] .theme-btn .i-dark{display:block}
+  /* 自动模式下加一个小圆点 */
+  html[data-theme-mode="auto"] .theme-btn .dot{display:block}
+  .search{position:relative;margin:14px 0 20px}
+  .search input{
+    width:100%;max-width:320px;height:32px;padding:0 12px 0 30px;
+    background:var(--field);color:var(--fg);
+    border:1px solid var(--field-line);border-radius:6px;
+    font-size:13px;font-family:inherit;outline:none;
+  }
+  .search input:focus{border-color:var(--fg3)}
+  .search input::placeholder{color:var(--fg3)}
+  .search svg{position:absolute;left:10px;top:9px;opacity:.4}
+
+  section{padding:16px 0;border-bottom:1px solid var(--line2)}
+  section:last-of-type{border-bottom:0}
+  .label{
+    color:var(--fg3);font-size:11.5px;letter-spacing:.05em;
+    margin:0 0 8px;
+  }
+  .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px}
+  a.item{
+    display:flex;align-items:center;gap:9px;
+    padding:6px 8px;border-radius:6px;
+    color:inherit;text-decoration:none;min-width:0;
+  }
+  a.item:hover{background:var(--hover)}
+  a.item:active{background:var(--hover)}
+  .icw{position:relative;width:20px;height:20px;flex:0 0 20px}
+  .icw img{
+    position:absolute;inset:0;width:20px;height:20px;
+    object-fit:contain;border-radius:4px;
+  }
+  img.inv{filter:var(--inv)}
+  .mono{
+    position:absolute;inset:0;border-radius:4px;
+    background:var(--mono-bg);color:var(--mono-fg);
+    font-size:8px;font-weight:600;line-height:20px;text-align:center;
+    letter-spacing:.02em;overflow:hidden;
+  }
+  .tx{min-width:0;flex:1;display:flex;align-items:baseline;gap:7px}
+  .nm{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}
+  .dm{
+    font-size:11px;color:var(--fg3);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    flex:1 1 auto;min-width:0;
+    padding-left:8px;
+  }
+  /* AI 厂商紧凑表格 */
+  .vendors{display:flex;flex-direction:column}
+  .vrow{
+    display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 12px;
+    padding:7px 6px;border-bottom:0;border-radius:8px;align-items:baseline;
+  }
+  .vrow:hover{background:var(--hover)}
+  .vname{
+    font-size:12px;color:var(--fg2);padding-left:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .vlinks{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;min-width:0}
+  a.vitem{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:3px 7px;border-radius:6px;
+    color:inherit;text-decoration:none;font-size:13.5px;white-space:nowrap;
+  }
+  a.vitem:hover{background:var(--hover)}
+  a.vitem img{width:16px;height:16px;flex:0 0 16px;object-fit:contain;border-radius:3px}
+  a.vitem .mono{
+    position:static;display:inline-block;width:16px;height:16px;flex:0 0 16px;
+    line-height:16px;font-size:8px;border-radius:3px;text-align:center;
+  }
+  a.vitem em{
+    font-style:normal;font-size:11px;color:var(--fg3);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0;
+  }
+  .empty{display:none;padding:40px 0;text-align:center;color:var(--fg3);font-size:13px}
+  .empty.on{display:block}
+
+  /* 回到顶部 */
+  .totop{
+    position:fixed;right:26px;bottom:26px;z-index:30;
+    width:40px;height:40px;padding:0;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--bg);color:var(--fg2);
+    border:1px solid var(--line);
+    box-shadow:0 8px 24px rgba(0,0,0,.16);
+    cursor:pointer;
+    opacity:0;transform:translateY(10px);pointer-events:none;
+    transition:opacity .22s ease, transform .22s ease, background .15s ease, color .15s ease;
+  }
+  .totop.show{opacity:1;transform:none;pointer-events:auto}
+  .totop:hover{background:var(--hover);color:var(--fg)}
+  .totop:focus-visible{outline:2px solid var(--fg3);outline-offset:2px}
+  @media (max-width:720px){
+    .wrap{padding:0 14px 36px}
+    .head{
+      position:sticky;top:0;z-index:20;
+      background:var(--bg);padding:12px 0 10px;
+    }
+    .topbar{padding-bottom:0}
+    .brand{font-size:14.5px}
+    .brand span{font-size:11.5px;margin-left:6px}
+    .stamp{font-size:11.5px}
+    .search{margin:12px 0 12px}
+    .search input{max-width:none;height:36px;font-size:14px;border-radius:8px;padding-left:32px}
+    .search svg{left:11px;top:11px}
+    section{padding:14px 0}
+    .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:620px){
+    .acct{margin-left:auto}
+    .acct .who{display:none}
+    .acct a.act{padding:3px 7px;font-size:11.5px}
+    .stamp{display:none}
+    .totop{right:14px;bottom:18px;width:36px;height:36px}
+    .vrow{
+      display:flex;flex-wrap:wrap;align-items:baseline;
+      gap:2px 6px;padding:9px 4px;
+    }
+    .vname{flex:0 0 auto;font-size:11px;letter-spacing:.02em;padding-left:0}
+    .vlinks{flex:1 1 0;min-width:0;gap:2px 4px}
+    a.vitem{padding:3px 5px;font-size:13px;gap:5px}
+    a.vitem img{width:15px;height:15px;flex:0 0 15px}
+    a.vitem em{display:none}
+
+    .brand span{display:none}
+    .items{grid-template-columns:minmax(0,1fr);gap:0}
+    a.item{padding:9px 6px;min-height:42px;border-radius:8px}
+    .icw{width:22px;height:22px;flex:0 0 22px}
+    .icw img{width:22px;height:22px}
+    .mono{line-height:22px;font-size:9px;border-radius:5px}
+    .nm{font-size:14.5px;flex:0 1 auto;min-width:0}
+    .tx{gap:10px}
+    .dm{font-size:11.5px;padding-left:6px;text-align:right}
+    .label{font-size:11px;margin-bottom:6px;letter-spacing:.06em}
+  }
+
+  /* ===== 顶部栏响应式（小屏整理） ===== */
+  @media (max-width: 820px) {
+    .wrap{ padding: 20px 16px 48px; }
+    .topbar{ flex-wrap: nowrap; row-gap: 0; align-items: center; min-height: 44px; padding-bottom: 10px; }
+    .brand{ flex: 1 1 auto; font-size: 15px; }
+    .brand span{ display: none; }
+    .stamp{ display: none; }
+    .theme-btn{ order: 2; margin-left: 0; }
+    .acct{
+      order: 3; flex: 1 1 100%; margin-left: 0; flex-wrap: wrap; gap: 6px;
+      padding-top: 10px; border-top: 1px solid var(--line);
+    }
+    .acct .who{ display:block; flex: 1 1 100%; max-width: 100%; margin-bottom: 2px; font-size: 13px; font-weight: 500; color: var(--fg); }
+    #dshLink, #adminLink { display: none !important; }
+    .acct a.act{ padding: 5px 10px; font-size: 12px; }
+  }
+  @media (max-width: 480px) {
+    .acct a.act{ flex: 1 1 auto; text-align: center; padding: 7px 8px; }
+  }
+  /* ===== 小屏账号菜单（阿里云风格：只留图标） ===== */
+  .topbar{ position: relative; }
+  .stamp{ display: none !important; }
+  .acct{ display: none !important; }
+  .acct-toggle{display:inline-flex;margin-left:auto;width:32px;height:32px;padding:0;align-items:center;justify-content:center;
+    background:transparent;border:0;border-radius:8px;color:var(--fg2);cursor:pointer}
+  .acct-toggle:hover{background:var(--hover);color:var(--fg)}
+  .acct-menu{position:absolute;top:46px;right:16px;z-index:60;min-width:190px;padding:6px;
+    background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.14)}
+  .acct-menu[hidden]{display:none}
+  .acct-menu .am-mail{padding:8px 10px;font-size:12px;color:var(--fg3);border-bottom:1px solid var(--line);margin-bottom:4px;word-break:break-all}
+  .acct-menu a{display:block;padding:9px 10px;border-radius:8px;font-size:13px;color:var(--fg);text-decoration:none}
+  .acct-menu a:hover{background:var(--hover)}
+  .acct-menu a[hidden]{display:none !important}
+  @media (max-width: 820px) {
+    .topbar{ position: relative; }
+    .acct{ display: none !important; }
+    .acct-toggle{ display: inline-flex; order: 2; }
+  }
+  .ds-count{font-weight:400;opacity:.55;margin-left:5px;letter-spacing:.02em}
+  .items.ds-repos .nm{flex:0 1 auto;min-width:0}
+  .items.ds-repos .dm{flex:1 1 0}
+  .ds-cats{display:flex;flex-direction:column;gap:12px}
+  .ds-cat{padding:12px 0 4px;border-top:1px solid var(--line2)}
+  .ds-cat:first-child{border-top:0;padding-top:2px}
+  .ds-cat-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px;margin:0 0 7px;padding:0 8px;font-size:12.5px;font-weight:600;letter-spacing:.01em;color:var(--fg2)}
+  .ds-cat-count{font-size:11px;font-weight:400;color:var(--fg3)}
+  .ds-cat-title em{font-style:normal;font-size:11px;font-weight:400;color:var(--fg3);letter-spacing:0}
+  @media (max-width:600px){
+  .ds-cat{padding:10px 0 2px}
+  .ds-cat-title{padding:0 6px;font-size:12px}
+  .ds-cat-title em{display:none}
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="topbar">
+      <div class="brand">DeepSeek 开源项目</div>
+      <div class="stamp">47 个官方仓库 · 6 个分类</div>
+      <button id="theme" class="theme-btn" type="button" aria-label="切换主题" title="主题：跟随系统">
+        <svg class="i-light" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <circle cx="8" cy="8" r="3.2"/>
+          <path d="M8 1.2v1.7M8 13.1v1.7M1.2 8h1.7M13.1 8h1.7M3.2 3.2l1.2 1.2M11.6 11.6l1.2 1.2M12.8 3.2l-1.2 1.2M4.4 11.6l-1.2 1.2"/>
+        </svg>
+        <svg class="i-dark" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+          <path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/>
+        </svg>
+        <span class="dot" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="搜索 DeepSeek 开源项目（名称或简介）" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+
+<section data-sec class="ds-opensource">
+    <h2 class="label">DeepSeek 开源项目 <span class="ds-count">47</span></h2>
+    <div class="ds-cats">
+      <div class="ds-cat" data-cat="llm">
+        <h3 class="ds-cat-title">大语言模型与推理模型 <span class="ds-cat-count">12</span><em>DeepSeek-V3 / R1 / Coder / Math / Prover 等</em></h3>
+        <div class="items ds-repos">
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-V3" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-V3">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-V3</span><span class="dm">DeepSeek-V3 大语言模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-R1" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-R1">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-R1</span><span class="dm">DeepSeek-R1 推理模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-Coder" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-Coder">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-Coder</span><span class="dm">DeepSeek Coder 代码大模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-LLM" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-LLM">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-LLM</span><span class="dm">DeepSeek LLM 大语言模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-Coder-V2" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-Coder-V2">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-Coder-V2</span><span class="dm">DeepSeek-Coder-V2 代码智能模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-V2" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-V2">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-V2</span><span class="dm">DeepSeek-V2 MoE 大语言模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-MoE" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-MoE">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-MoE</span><span class="dm">面向专家专门化的混合专家模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-V3.2-Exp" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-V3.2-Exp">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-V3.2-Exp</span><span class="dm">DeepSeek-V3.2 实验版本</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-Math" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-Math">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-Math</span><span class="dm">DeepSeekMath 数学推理模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-Math-V2" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-Math-V2">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-Math-V2</span><span class="dm">DeepSeek-Math-V2 数学推理模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-Prover-V1.5" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-Prover-V1.5">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-Prover-V1.5</span><span class="dm">DeepSeek-Prover-V1.5 形式化定理证明模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-Prover-V2" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-Prover-V2">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-Prover-V2</span><span class="dm">DeepSeek-Prover-V2 形式化定理证明模型</span></span>
+      </a>
+        </div>
+      </div>
+      <div class="ds-cat" data-cat="research">
+        <h3 class="ds-cat-title">多模态与研究项目 <span class="ds-cat-count">9</span><em>OCR / VL / Janus / Engram 等研究探索</em></h3>
+        <div class="items ds-repos">
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-OCR" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-OCR">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-OCR</span><span class="dm">上下文光学压缩 · OCR 模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-OCR-2" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-OCR-2">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-OCR-2</span><span class="dm">Visual Causal Flow · OCR 模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/Janus" target="_blank" rel="noopener" title="github.com/deepseek-ai/Janus">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">Janus</span><span class="dm">Janus 系列统一多模态理解与生成模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-VL2" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-VL2">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-VL2</span><span class="dm">MoE 视觉语言模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSeek-VL" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSeek-VL">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSeek-VL</span><span class="dm">真实世界视觉语言理解模型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/Engram" target="_blank" rel="noopener" title="github.com/deepseek-ai/Engram">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">Engram</span><span class="dm">大模型可扩展查找条件记忆</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DreamCraft3D" target="_blank" rel="noopener" title="github.com/deepseek-ai/DreamCraft3D">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DreamCraft3D</span><span class="dm">ICLR 2024 分层 3D 生成（自举扩散先验）</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/ESFT" target="_blank" rel="noopener" title="github.com/deepseek-ai/ESFT">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">ESFT</span><span class="dm">专家专门化微调（Expert Specialized Fine-Tuning）</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/deepseek-recipe" target="_blank" rel="noopener" title="github.com/deepseek-ai/deepseek-recipe">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">deepseek-recipe</span><span class="dm">DeepSeek 模型实现与训练配方</span></span>
+      </a>
+        </div>
+      </div>
+      <div class="ds-cat" data-cat="kernels">
+        <h3 class="ds-cat-title">推理与算子 <span class="ds-cat-count">7</span><em>推理框架、GPU / NPU 矩阵乘与稀疏注意力内核</em></h3>
+        <div class="items ds-repos">
+      <a class="item" href="https://github.com/deepseek-ai/DeepInfer" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepInfer">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepInfer</span><span class="dm">DeepSeek 模型高性能大规模推理框架</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/FlashMLA" target="_blank" rel="noopener" title="github.com/deepseek-ai/FlashMLA">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">FlashMLA</span><span class="dm">高效多头潜在注意力（MLA）内核</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepGEMM" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepGEMM">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepGEMM</span><span class="dm">GPU 高效矩阵乘内核库</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepGEMM-Ascend" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepGEMM-Ascend">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepGEMM-Ascend</span><span class="dm">昇腾 NPU 高效矩阵乘内核库</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/TileKernels" target="_blank" rel="noopener" title="github.com/deepseek-ai/TileKernels">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">TileKernels</span><span class="dm">基于 TileLang 的内核库</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSelect" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSelect">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSelect</span><span class="dm">DeepSeek 稀疏注意力 TopK 内核与采样器</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepJIT" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepJIT">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepJIT</span><span class="dm">轻量级 xPU 内核 JIT 编译库</span></span>
+      </a>
+        </div>
+      </div>
+      <div class="ds-cat" data-cat="infra">
+        <h3 class="ds-cat-title">训练与基础设施 <span class="ds-cat-count">10</span><em>通信库、并行调度、分布式文件系统与数据处理</em></h3>
+        <div class="items ds-repos">
+      <a class="item" href="https://github.com/deepseek-ai/3FS" target="_blank" rel="noopener" title="github.com/deepseek-ai/3FS">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">3FS</span><span class="dm">高性能分布式文件系统</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepEP" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepEP">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepEP</span><span class="dm">高效专家并行通信库</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepEP-Ascend" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepEP-Ascend">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepEP-Ascend</span><span class="dm">昇腾 NPU 训练与推理高性能通信库</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DualPipe" target="_blank" rel="noopener" title="github.com/deepseek-ai/DualPipe">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DualPipe</span><span class="dm">V3/R1 训练双向流水线并行算法</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/EPLB" target="_blank" rel="noopener" title="github.com/deepseek-ai/EPLB">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">EPLB</span><span class="dm">专家并行负载均衡器</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/LPLB" target="_blank" rel="noopener" title="github.com/deepseek-ai/LPLB">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">LPLB</span><span class="dm">早期研究阶段 MoE 专家并行负载均衡器</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/DeepSpec" target="_blank" rel="noopener" title="github.com/deepseek-ai/DeepSpec">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">DeepSpec</span><span class="dm">投机解码算法训练与评估全栈代码库</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/profile-data" target="_blank" rel="noopener" title="github.com/deepseek-ai/profile-data">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">profile-data</span><span class="dm">分析 V3/R1 计算-通信重叠</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/smallpond" target="_blank" rel="noopener" title="github.com/deepseek-ai/smallpond">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">smallpond</span><span class="dm">基于 DuckDB 与 3FS 的轻量数据处理框架</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/open-infra-index" target="_blank" rel="noopener" title="github.com/deepseek-ai/open-infra-index">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">open-infra-index</span><span class="dm">AGI 高效基础设施工具索引</span></span>
+      </a>
+        </div>
+      </div>
+      <div class="ds-cat" data-cat="apps">
+        <h3 class="ds-cat-title">应用、Agent 与开发工具 <span class="ds-cat-count">6</span><em>DeepSeek Harness、Agent 原型、Chat Demo 与开发工具</em></h3>
+        <div class="items ds-repos">
+      <a class="item" href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener" title="github.com/deepseek-ai/deepseek-harness">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">deepseek-harness</span><span class="dm">DeepSeek Harness：一切皆插件</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/dsh-superagent-prototype" target="_blank" rel="noopener" title="github.com/deepseek-ai/dsh-superagent-prototype">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">dsh-superagent-prototype</span><span class="dm">更自主的 Agent 系统原型</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/chat-demo" target="_blank" rel="noopener" title="github.com/deepseek-ai/chat-demo">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">chat-demo</span><span class="dm">DeepSeek Chat Demo · Chat with API</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/dsh-libreoffice-kit" target="_blank" rel="noopener" title="github.com/deepseek-ai/dsh-libreoffice-kit">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">dsh-libreoffice-kit</span><span class="dm">DeepSeek Harness 内部组件 · LibreOffice 工具</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/dsh-node-addon-require-builtin" target="_blank" rel="noopener" title="github.com/deepseek-ai/dsh-node-addon-require-builtin">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">dsh-node-addon-require-builtin</span><span class="dm">DeepSeek Harness 内部组件 · Node 原生模块支持</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/clangd-ascend" target="_blank" rel="noopener" title="github.com/deepseek-ai/clangd-ascend">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">clangd-ascend</span><span class="dm">昇腾平台用于代码检查与补全的 clangd</span></span>
+      </a>
+        </div>
+      </div>
+      <div class="ds-cat" data-cat="eco">
+        <h3 class="ds-cat-title">生态与资源 <span class="ds-cat-count">3</span><em>官方精选的集成项目、Agent 资源与学习资料</em></h3>
+        <div class="items ds-repos">
+      <a class="item" href="https://github.com/deepseek-ai/awesome-deepseek-integration" target="_blank" rel="noopener" title="github.com/deepseek-ai/awesome-deepseek-integration">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">awesome-deepseek-integration</span><span class="dm">将 DeepSeek API 集成到常用软件</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/awesome-deepseek-agent" target="_blank" rel="noopener" title="github.com/deepseek-ai/awesome-deepseek-agent">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">awesome-deepseek-agent</span><span class="dm">DeepSeek Agent 生态精选列表</span></span>
+      </a>
+      <a class="item" href="https://github.com/deepseek-ai/awesome-deepseek-coder" target="_blank" rel="noopener" title="github.com/deepseek-ai/awesome-deepseek-coder">
+        <span class="icw"><span class="mono">DS</span><img src="/icons/deepseek.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="tx"><span class="nm">awesome-deepseek-coder</span><span class="dm">DeepSeek Coder 相关开源项目精选</span></span>
+      </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="empty" id="empty">没有匹配的结果</div>
+</div>
+
+<button id="toTop" class="totop" type="button" aria-label="回到顶部" title="回到顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+  </svg>
+</button>
+<script>
+(function () {
+  var btn = document.getElementById('theme');
+  var root = document.documentElement;
+  var tc = document.getElementById('tc');
+  var KEY = 'nav-theme';
+  var order = ['auto', 'light', 'dark'];
+  var LABEL = { auto: '跟随系统', light: '浅色', dark: '深色' };
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var mode = root.getAttribute('data-theme-mode') || 'auto';
+  function apply(next) {
+    mode = next;
+    if (next === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    var eff = next === 'auto' ? (mq && mq.matches ? 'dark' : 'light') : next;
+    root.setAttribute('data-theme-mode', next);
+    root.setAttribute('data-eff', eff);
+    btn.title = '主题：' + LABEL[next] + (next === 'auto' ? '（当前' + LABEL[eff] + '）' : '') + ' · 点击切换';
+    btn.setAttribute('aria-label', btn.title);
+    if (tc) tc.setAttribute('content', eff === 'dark' ? '#0c0c0d' : '#ffffff');
+  }
+  apply(mode);
+  btn.addEventListener('click', function () { apply(order[(order.indexOf(mode) + 1) % order.length]); });
+  if (mq) {
+    var onChange = function () { if (mode === 'auto') apply('auto'); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+})();
+
+(function () {
+  var toTop = document.getElementById('toTop');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!toTop) return;
+  var onScroll = function () { toTop.classList.toggle('show', window.scrollY > 420); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+})();
+
+(function () {
+  var icons = document.querySelectorAll('.icw img');
+  Array.prototype.forEach.call(icons, function (img) {
+    function drop() {
+      var m = img.previousElementSibling;
+      if (m && m.className.indexOf('mono') !== -1) m.style.display = 'none';
+    }
+    if (img.complete && img.naturalWidth) drop(); else img.addEventListener('load', drop);
+  });
+})();
+
+(function () {
+  var q = document.getElementById('q');
+  var empty = document.getElementById('empty');
+  var items = Array.prototype.slice.call(document.querySelectorAll('a.item'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section[data-sec]'));
+  var cats = Array.prototype.slice.call(document.querySelectorAll('.ds-cat'));
+  function run() {
+    var t = q.value.trim().toLowerCase();
+    var n = 0;
+    items.forEach(function (a) {
+      var hay = (a.textContent + ' ' + a.getAttribute('href')).toLowerCase();
+      var hit = !t || hay.indexOf(t) !== -1;
+      a.style.display = hit ? '' : 'none';
+      if (hit) n++;
+    });
+    secs.forEach(function (s) { s.style.display = s.querySelectorAll('a.item:not([style*="none"])').length ? '' : 'none'; });
+    cats.forEach(function (c) { c.style.display = c.querySelectorAll('a.item:not([style*="none"])').length ? '' : 'none'; });
+    empty.classList.toggle('on', n === 0);
+  }
+  q.addEventListener('input', run);
+  q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { q.value = ''; run(); } });
+})();
+</script>
+</body>
+</html>

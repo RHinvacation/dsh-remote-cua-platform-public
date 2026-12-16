@@ -1,0 +1,35 @@
+[Unit]
+Description=DSH Remote CUA Device Gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/usr/local/bin/node /opt/dsh-remote-cua/gateway/server.cjs
+Environment=DSH_REMOTE_CUA_HOST=127.0.0.1
+Environment=DSH_REMOTE_CUA_PORT=9444
+Environment=DSH_REMOTE_CUA_DEVICES=/etc/dsh-remote-cua/devices.json
+Environment=DSH_REMOTE_CUA_TELEMETRY=/var/lib/dsh-remote-cua/device-telemetry.json
+Environment=DSH_REMOTE_CUA_USAGE=/var/lib/dsh-remote-cua/device-usage.jsonl
+Environment=DSH_WS_MODULE=/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/ws
+Environment=DSH_REMOTE_CUA_DEBUG=0
+Restart=always
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+StateDirectory=dsh-remote-cua
+StateDirectoryMode=0700
+CapabilityBoundingSet=
+AmbientCapabilities=
+MemoryMax=256M
+CPUQuota=25%
+
+[Install]
+WantedBy=multi-user.target
