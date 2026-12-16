@@ -2,7 +2,7 @@
 # 由 PowerShell 一键命令通过 iex 执行（兼容 Windows PowerShell 5.1 / PowerShell 7）。
 # 环境变量：
 #   DSH_GATEWAY / DSH_DEVICE / DSH_TOKEN  必填：云端网关地址、设备 ID、一次性配对 token
-#   GITHUB_TOKEN                          公开仓库无需设置；若为私有镜像则需要 Contents:Read 权限的 PAT
+#   GITHUB_TOKEN                          可选：访问镜像或私有仓库时需要 Contents:Read 权限的 PAT
 #   DSH_VERSION                           可选：发布版本，默认 1.0.0
 
 $ErrorActionPreference = 'Stop'

@@ -1,4 +1,4 @@
-# 部署概览（Public Edition）
+# 部署概览
 
 本项目由三部分组成：Web 静态站点、Linux 云端多用户服务与远程 CUA 受控端。下面的路径均为通用示例，请按实际环境替换域名、用户名、端口和证书。
 
@@ -26,11 +26,11 @@
 5. 调整 `server/nginx/` 配置并配置 HTTPS，构建并部署 `admin-ui`、`console-ui`、`portal`；
 6. 部署远程 CUA 网关、provider 与受控端 Bridge。
 
-> 需要已安装的 DeepSeek Harness 及其官方 CUA 组件；本仓库不包含官方运行时与 helper 二进制。
+> 需要已安装的 DeepSeek Harness 及其官方 CUA 组件。
 
 ## 3. 受控端：Windows / Linux
 
-- **Windows**：源码见 `remote-cua/bridge/`（Go）。构建前需要从官方 DSH 分发提取 Windows helper 到 `remote-cua/bridge/payload/win-x64/`。`deploy/windows/` 提供图形安装程序源码与 PowerShell 部署脚本；官方 helper 二进制不随公开仓库分发，请自行构建并遵守随附许可。
+- **Windows**：源码见 `remote-cua/bridge/`（Go）。构建前需要从官方 DSH 分发包获取 Windows helper 并放入 `remote-cua/bridge/payload/win-x64/`。`deploy/windows/` 提供图形安装程序源码与 PowerShell 部署脚本；helper 的使用与分发遵循官方随附许可。
 - **Linux X11**：`remote-cua/linux/install-linux-bridge.sh` 安装到用户目录并创建 user systemd 服务；仅支持 X11，Wayland 原生会话不在支持范围。无头服务器可用 `deploy/linux/install-linux-server.sh` 一并部署 Xvfb/openbox/xterm 虚拟桌面。
 
 ## 4. 验证思路

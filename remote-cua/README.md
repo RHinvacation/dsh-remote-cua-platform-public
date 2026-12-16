@@ -1,10 +1,10 @@
-# Remote CUA (Public Edition)
+# Remote CUA
 
 远程 Computer Use Agent 组件：让云端的 DeepSeek Harness 通过出站 WebSocket 连接受控端 Bridge，再经官方 CUA helper 操作 Windows，或经 Linux X11 helper 操作 X11 桌面。
 
 ## 目录
 
-- `bridge/`：Windows 绿色 Bridge（Go）。将官方 helper 放入 `payload/win-x64/` 后 `go build -trimpath -ldflags "-s -w" -o dsh-cua-bridge.exe .`。官方 helper 二进制不随公开仓库分发，请遵守其随附许可。
+- `bridge/`：Windows 绿色 Bridge（Go）。将官方 helper 放入 `payload/win-x64/` 后 `go build -trimpath -ldflags "-s -w" -o dsh-cua-bridge.exe .`。构建所需的官方 helper 可从 DeepSeek Harness 分发包获取，其使用与再分发请遵守官方随附许可。
 - `linux/`：Linux X11 Bridge、`x11-helper.mjs`、安装与测试脚本。Node.js 22+，依赖 `xdotool`、`xprop`、`xwininfo`、`ffmpeg`；仅支持 X11。
 - `provider/`：云端 DSH provider 适配包 `dsh-cua-remote`（Windows helper 远程适配）与 `dsh-cua-linux`。
 - `gateway/`：设备网关 `server.cjs`，仅监听回环，nginx 暴露 `/device-gw`（WSS）。

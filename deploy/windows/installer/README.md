@@ -4,7 +4,7 @@
 
 ## 构建与使用
 
-> 公开源码仓库不包含官方 Windows helper 二进制，也不预置可下载的安装程序；请按下文自行构建。若对外分发包含官方 helper 的安装程序，请随附其许可证与第三方声明。
+> Windows Bridge 需要 DeepSeek Harness 官方 helper 运行时。请先按下文说明准备 helper 并构建安装程序；如分发构建产物，请随附其许可证与第三方声明。
 
 1. 构建得到 `DSHRemoteCUA-Setup-1.0.0.exe`；
 2. 右键「以管理员身份运行」（双击时若非管理员会自动请求 UAC）；

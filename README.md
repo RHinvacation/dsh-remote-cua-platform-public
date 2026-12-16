@@ -1,62 +1,95 @@
-# DSH Remote CUA Platform · Public Edition
+# DSH Remote CUA Platform
 
-> 开源脱敏版：DSH 多用户访问与远程 CUA 平台。把一台云服务器上的 DeepSeek Harness（DSH）做成可自助注册、审批、授权、隔离实例，并能通过受控端 Bridge 远程操作 Windows / Linux X11 电脑的完整平台。
->
-> 公开仓库：https://github.com/RHinvacation/dsh-remote-cua-platform-public
+一个面向多用户的 **DeepSeek Harness（DSH）访问与远程电脑操作平台**。项目将账号、访问授权、独立 DSH 实例、模型 API Key、远程 CUA（Computer Use Agent）设备与导航门户整合在一起，提供管理后台和个人控制台两套 Web 界面。
 
-## 与私有完整版的区别
+## 功能特性
 
-- 本仓库是可公开的开源脱敏版，**不包含**真实服务器配置、token、密码、私钥、数据库数据、运行日志、私有运维手册或内部发布凭据；
-- 导航门户只保留 **DeepSeek 官方开源项目（47 个，6 个分类，可搜索）** 与站点必需的主题、搜索、favicon 等基础资源，不包含其他厂商、个人站点或第三方品牌图标；
-- Windows 官方 helper 二进制不随本仓库分发；如自行构建 Windows Bridge / 安装程序，请从官方 DSH 分发包获取 helper 并遵守其随附许可。
+- **多用户与访问授权**：邮箱验证码登录、管理员审批、访问等级 / 有效期 / 次数控制、操作审计与登录设备管理。
+- **隔离的 DSH 实例**：每个用户拥有独立运行环境；支持空闲回收、访问时自动拉起、独立 API Key 加密保存与系统主 Key 生命周期管理。
+- **插件与自动化治理**：对插件安装、连接器配置与自动化任务提供「自主管理 / 白名单 / 只读锁定」三档策略。
+- **远程 CUA**：通过出站 WebSocket 将 Windows / Linux X11 受控端接入云端，支持设备配对、遥测、使用记录与自助设备管理。
+- **管理后台**：系统用户、访问与治理、系统主 Key、控制台配置、操作日志、资源调度、服务监控与服务器日志。
+- **个人控制台**：概览、我的权限、API Key、我的实例、受控设备、活动记录、账号安全与使用指引，并内置面向新用户的新手教程与版本更新速览。
+- **DeepSeek 开源项目导航**：内置一个纯静态导航页，收录 DeepSeek 官方 47 个开源仓库，分为 6 个类别，支持搜索和浅色 / 深色主题。
 
 ## 仓库结构
 
-| 路径 | 内容 |
+| 路径 | 说明 |
 | --- | --- |
-| `admin-ui/` | 管理后台 React + Vite 源码 |
-| `console-ui/` | 个人控制台 React + Vite 源码（含新手教程与版本化新功能速览） |
-| `portal/` | DeepSeek 官方开源项目导航（静态单页，仅 DeepSeek 项目） |
-| `server/auth/`、`server/extras/`、`server/scripts/`、`server/systemd/`、`server/nginx/` | 账号/授权/实例/API Key/设备管理后端、DSH Web 注入扩展、部署脚本与配置模板（占位域名） |
-| `dsh-governance/` | 插件 / 连接器 / 自动化治理的上游模块补丁 |
+| `admin-ui/` | 管理后台（React + Vite） |
+| `console-ui/` | 个人控制台（React + Vite，含新手教程与版本更新速览） |
+| `portal/` | DeepSeek 开源项目导航静态页及图标 |
+| `server/auth/` | 站点后端 `server.js`（Node.js + PostgreSQL） |
+| `server/extras/` | DSH Web 注入扩展（用量、授权弹窗、系统主 Key 等） |
+| `server/scripts/` | 实例开通、启动、Key 生命周期、OTP、远程 CUA 管理与治理脚本 |
+| `server/systemd/`、`server/nginx/` | 云端 systemd 与 nginx 配置示例 |
+| `server/dsh-overrides/` | DSH Web 客户端的部署定制补丁 |
+| `dsh-governance/` | 插件 / 连接器 / 自动化治理模块 |
 | `dsh-models-plugin/` | 只读模型设置插件 `@dxw/dsh-models-settings` |
-| `remote-cua/bridge/` | Windows Bridge Go 源码 |
+| `remote-cua/bridge/` | Windows Bridge 的 Go 源码 |
 | `remote-cua/linux/` | Linux X11 Bridge、x11-helper、安装脚本与测试脚本 |
-| `remote-cua/provider/`、`remote-cua/gateway/` | 云端远程 CUA provider 与设备网关 |
-| `deploy/` | Windows / Linux 部署脚本与说明 |
-| `docs/` | 通用部署文档 |
-
-## 能力概览
-
-- 邮箱验证码登录、管理员审批、访问授权（等级 / 有效期 / 次数）、审计与登录设备管理；
-- 每用户独立 DSH 实例、个人 API Key 加密保存与系统主 Key 生命周期；
-- 插件、连接器、自动化三档治理（自主管理 / 白名单 / 只读锁定）；
-- 远程 CUA 设备网关、Windows 绿色 Bridge（Go）、Linux X11 Bridge、设备遥测与自助配对/撤销；
-- React 管理后台与个人控制台；新人教程与版本更新速览；
-- DeepSeek 官方开源项目分类导航。
+| `remote-cua/provider/` | 云端远程 CUA provider 适配包 |
+| `remote-cua/gateway/` | 设备网关 `server.cjs` |
+| `deploy/` | Windows / Linux 受控端部署脚本、Windows 安装程序源码与说明 |
+| `docs/` | 架构与部署说明 |
 
 ## 快速开始
 
+### 构建前端
+
 ```bash
-# 前端构建
 cd admin-ui && npm install && npm run build
 cd ../console-ui && npm install && npm run build
-
-# 导航站：静态部署 portal/ 即可（只依赖自身资源，无后端请求）
 ```
 
-Linux X11 受控端使用 `remote-cua/linux/install-linux-bridge.sh`；云端部署参考 `docs/deployment.md` 与各服务目录中的说明。
+构建产物为各目录下的 `dist/`，可部署到 nginx 对应的静态目录。
 
-> 云端多用户后端当前面向 Linux（systemd + nginx + PostgreSQL）；Windows 端作为受控端 Bridge。
+### 部署导航门户
 
-## 安全与配置
+`portal/` 是纯静态单页，直接将其部署到任意静态站点即可；运行时不需要后端接口或额外脚本。条目均指向 DeepSeek 官方 GitHub 仓库。
 
-- 仓库中所有域名、IP、邮箱均为占位符（如 `your-domain.example`、`admin@example.com`）；
-- 不要提交 `bridge.json`、`secret.key`、`db.json`、`pgpass.txt`、`smtp.json`、`.env` 等运行时配置；
-- 配对 token 泄露后应立即在控制台重新配对，并更新受控端配置。
+### Linux X11 受控端
 
-## 许可
+前置条件：X11 会话、Node.js 22+、`xdotool`、`xprop`、`xwininfo`、`ffmpeg`。
+
+```bash
+cd remote-cua/linux
+cp bridge.example.json bridge.json    # 填写 gateway、device、token
+bash install-linux-bridge.sh --config ./bridge.json --display "$DISPLAY" --xauthority "$XAUTHORITY"
+```
+
+也可以参考 `deploy/linux/install-linux-server.sh`，在无桌面的 Linux Server 上同时部署 Xvfb + openbox + xterm 虚拟 X11 桌面与 Bridge。
+
+> Bridge 当前仅支持 X11；Wayland 原生会话不在远程画面与控制范围内。
+
+### Windows 受控端
+
+Windows Bridge 源码位于 `remote-cua/bridge/`。构建前需要从官方 DeepSeek Harness 分发包获取 `dsh-cua-windows` helper 文件，放入 `remote-cua/bridge/payload/win-x64/`，然后执行：
+
+```powershell
+cd remote-cua\bridge
+go build -trimpath -ldflags "-s -w" -o ..\dist\win-x64\dsh-cua-bridge.exe .
+```
+
+`deploy/windows/` 提供图形安装程序源码和无界面 PowerShell 安装脚本。helper 文件的使用与分发请遵循官方随附许可；详见 [deploy/README.md](deploy/README.md)。
+
+## 云端部署
+
+云端平台由 Node.js 服务（`server/auth`）、PostgreSQL、nginx、systemd 与 DeepSeek Harness 运行时组成，目前面向 Linux 服务器部署。详细组件映射与部署步骤见 [docs/deployment.md](docs/deployment.md)。
+
+- 部署前请按实际环境调整域名、路径、用户名与证书；
+- `bridge.example.json`、`server/nginx/` 等配置文件中的域名、邮箱均为示例占位符；
+- 请自行生成并妥善保管 `bridge.json`、`secret.key`、`db.json`、`smtp.json` 等运行时配置，不要提交到版本库。
+
+## 远程 CUA 说明
+
+- 终端 Bridge 只保存设备配对 token，仅主动出站连接网关，不需要开放入站端口；
+- 模型请求和模型 Key 只保留在云端；
+- Windows Bridge 需要运行在已登录且解锁的交互式桌面会话中；
+- 设备 token 泄露或设备丢失时，可在控制台重新配对或撤销。
+
+## 许可与声明
 
 - 本仓库自研代码采用 [MIT License](LICENSE)。
-- 上游 DeepSeek Harness 及官方子包、前端依赖等第三方组件的许可与声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-- DeepSeek 名称与图标为其权利人商标/品牌资产，本项目与 DeepSeek 官方无隶属或背书关系。
+- 项目中使用的 DeepSeek Harness 上游代码及官方包、React / Vite / Node.js / Go 等依赖的许可与声明，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- DeepSeek 名称与图标为其权利人资产，本项目与 DeepSeek 官方无隶属或背书关系。

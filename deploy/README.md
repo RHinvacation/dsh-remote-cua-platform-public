@@ -1,6 +1,6 @@
-# 部署与构建（Public Edition）
+# 部署与构建
 
-本目录提供远程 CUA 受控端 Bridge 的部署脚本。公开仓库只分发自研源码/脚本；官方 Windows helper 二进制不随本仓库分发，需要从官方 DSH 分发自行获取并遵守其许可。
+本目录提供远程 CUA 受控端 Bridge 的部署脚本与构建说明。
 
 ## 1. Linux Server 一键部署
 
@@ -28,7 +28,7 @@ sudo systemctl restart dsh-cua-linux-bridge
 
 ## 2. Windows 受控端
 
-公开仓库不包含官方 `dsh-cua-windows` helper 二进制，因此不直接提供预构建的 Bridge/安装程序。需要自行从官方 DSH 分发包取得 helper 后构建：
+Windows Bridge 依赖 DeepSeek Harness 官方 `dsh-cua-windows` helper。请先从官方 DSH 分发包取得 helper，然后按以下步骤构建：
 
 ```powershell
 cd remote-cua\bridge
