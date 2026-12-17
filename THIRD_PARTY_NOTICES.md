@@ -26,7 +26,7 @@ The following files are modified copies or adaptations of the corresponding Deep
 - `dsh-governance/connectors.index.js` — based on `@deepseek-ai/dsh-client-ui-connectors`
 - `remote-cua/provider/dsh-cua-remote/` — based on `@deepseek-ai/dsh-cua-windows` provider
 - `remote-cua/provider/dsh-cua-linux/` — provider adaptation using DeepSeek CUA runtime interfaces
-- `server/dsh-overrides/rc2-account-client.patched.js` — modified upstream DSH Web client bundle used for deployment (if included)
+- `server/dsh-overrides/rc3-account-client.patched.js` — modified upstream DSH Web client bundle used for deployment (if included)
 - `server/extras/dsh-extras.js` / `dsh-extras.css` — integration layer for DSH Web; may contain references to DSH client interfaces
 
 These files retain the upstream licensing terms; copyrights in the upstream portions belong to DeepSeek and its contributors.
@@ -71,3 +71,4 @@ Redistribution and use in source and binary forms, with or without modification,
 3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+

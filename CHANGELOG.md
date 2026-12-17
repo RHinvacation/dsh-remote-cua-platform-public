@@ -17,3 +17,6 @@
 ## v1.0.0 — 2026-12-16
 
 - Initial release: multi-user DSH platform, Windows/Linux remote CUA Bridge, console/admin UI, DeepSeek open-source portal.
+
+- Signed-out DeepSeek account menu item 登录 removed via rc3-account-client.patched.js.
+
