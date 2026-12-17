@@ -30,7 +30,7 @@ import (
 )
 
 const (
-	expectedHelperSHA256 = "33936eca996e8678b526a2958e2b6aff8f36ae0fbf56e4ff2473d0be55e9f431"
+	expectedHelperSHA256 = "754b1e24d0e28144242e82157d46ea84df7e01f3b552a0d7e414e9ff5db8a889"
 	defaultGateway       = "wss://dsh.your-domain.example/device-gw"
 	bridgeVersion        = "1.1.0-win-x64"
 )

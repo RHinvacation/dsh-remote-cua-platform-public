@@ -26,7 +26,7 @@ var bridgeGz []byte
 
 const (
 	appTitle       = "DSH Remote CUA Bridge 安装程序"
-	appVersion     = "1.0.0"
+	appVersion     = "1.0.1"
 	defaultDirName = "DSH-CUA"
 	runKeyValue    = "DSH Remote CUA Bridge"
 )

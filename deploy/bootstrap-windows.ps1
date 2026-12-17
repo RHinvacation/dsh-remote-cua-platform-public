@@ -3,11 +3,11 @@
 # 环境变量：
 #   DSH_GATEWAY / DSH_DEVICE / DSH_TOKEN  必填：云端网关地址、设备 ID、一次性配对 token
 #   GITHUB_TOKEN                          可选：访问镜像或私有仓库时需要 Contents:Read 权限的 PAT
-#   DSH_VERSION                           可选：发布版本，默认 1.0.0
+#   DSH_VERSION                           可选：发布版本，默认 1.0.1
 
 $ErrorActionPreference = 'Stop'
 $repo = 'RHinvacation/dsh-remote-cua-platform-public'
-$version = '1.0.0'
+$version = '1.0.1'
 if ($env:DSH_VERSION) { $version = $env:DSH_VERSION }
 $ghToken = $env:GITHUB_TOKEN
 $version = $version.TrimStart('v')

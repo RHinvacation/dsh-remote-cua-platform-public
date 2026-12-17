@@ -6,7 +6,7 @@
 
 > Windows Bridge 需要 DeepSeek Harness 官方 helper 运行时。请先按下文说明准备 helper 并构建安装程序；如分发构建产物，请随附其许可证与第三方声明。
 
-1. 构建得到 `DSHRemoteCUA-Setup-1.0.0.exe`；
+1. 构建得到 `DSHRemoteCUA-Setup-1.0.1.exe`；
 2. 右键「以管理员身份运行」（双击时若非管理员会自动请求 UAC）；
 3. 填写控制台「受控设备」生成的网关地址、设备 ID、配对 Token；
 4. 点击「开始安装」，成功后点击退出；
@@ -18,7 +18,7 @@
 ## 静默安装 / 卸载
 
 ```powershell
-Start-Process -FilePath .\DSHRemoteCUA-Setup-1.0.0.exe -Wait -ArgumentList @(
+Start-Process -FilePath .\DSHRemoteCUA-Setup-1.0.1.exe -Wait -ArgumentList @(
   '--silent',
   '--gateway','wss://your-domain.example/device-gw',
   '--device','win-server-01',
@@ -26,7 +26,7 @@ Start-Process -FilePath .\DSHRemoteCUA-Setup-1.0.0.exe -Wait -ArgumentList @(
 )
 
 # 卸载
-Start-Process -FilePath .\DSHRemoteCUA-Setup-1.0.0.exe -Wait -ArgumentList @(
+Start-Process -FilePath .\DSHRemoteCUA-Setup-1.0.1.exe -Wait -ArgumentList @(
   '--silent','--uninstall'
 )
 ```
@@ -40,7 +40,7 @@ Start-Process -FilePath .\DSHRemoteCUA-Setup-1.0.0.exe -Wait -ArgumentList @(
 依赖 Go 1.21+、PowerShell 7、已构建好的 `dsh-cua-bridge.exe`（可由 `remote-cua/bridge/` 用 `go build` 生成）。
 
 ```powershell
-pwsh -File .\build.ps1 -BridgeExe ..\..\..\remote-cua\dist\win-x64\dsh-cua-bridge.exe -Version 1.0.0
+pwsh -File .\build.ps1 -BridgeExe ..\..\..\remote-cua\dist\win-x64\dsh-cua-bridge.exe -Version 1.0.1
 ```
 
 `build.ps1` 会：

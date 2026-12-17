@@ -5,12 +5,12 @@
 # 环境变量：
 #   DSH_GATEWAY / DSH_DEVICE / DSH_TOKEN  必填：云端网关、设备 ID、配对 token
 #   GITHUB_TOKEN                          可选：访问镜像或私有仓库时需要 Contents:Read 权限的 PAT
-#   DSH_VERSION                           可选：发布版本，默认 1.0.0
+#   DSH_VERSION                           可选：发布版本，默认 1.0.1
 # 其余参数（如 --display :98 / --no-xvfb / --skip-deps）会原样传给 install-linux-server.sh。
 set -euo pipefail
 
 REPO="RHinvacation/dsh-remote-cua-platform-public"
-VERSION="${DSH_VERSION:-1.0.0}"
+VERSION="${DSH_VERSION:-1.0.1}"
 VERSION="${VERSION#v}"
 TAG="v$VERSION"
 GATEWAY="${DSH_GATEWAY:-}"

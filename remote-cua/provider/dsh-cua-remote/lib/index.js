@@ -385,7 +385,7 @@ var WindowsHelper = class {
 			this.logPath = join(dirname(helperPath), "dsh-cua-windows.log");
 			const digest = createHash("sha256");
 			for await (const chunk of createReadStream(helperPath, { signal: this.startup.signal })) digest.update(chunk);
-			const runtimeKey = process.env.DSH_REMOTE_CUA_RUNTIME_KEY || "33936eca996e8678b526a2958e2b6aff8f36ae0fbf56e4ff2473d0be55e9f431";
+			const runtimeKey = process.env.DSH_REMOTE_CUA_RUNTIME_KEY || "754b1e24d0e28144242e82157d46ea84df7e01f3b552a0d7e414e9ff5db8a889";
 			const instanceId = randomUUID().replaceAll("-", "");
 			this.startup.signal.throwIfAborted();
 			const handle = this.owner.subprocess.spawn({

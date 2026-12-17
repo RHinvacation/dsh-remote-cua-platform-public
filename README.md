@@ -93,3 +93,10 @@ go build -trimpath -ldflags "-s -w" -o ..\dist\win-x64\dsh-cua-bridge.exe .
 - 本仓库自研代码采用 [MIT License](LICENSE)。
 - 项目中使用的 DeepSeek Harness 上游代码及官方包、React / Vite / Node.js / Go 等依赖的许可与声明，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 - DeepSeek 名称与图标为其权利人资产，本项目与 DeepSeek 官方无隶属或背书关系。
+
+## 版本与发布
+
+- 当前版本：**v1.0.1**（2026-12-17），远程 CUA 适配升级到官方 DSH `0.3.0-rc.3`；
+- Release：https://github.com/RHinvacation/dsh-remote-cua-platform-public/releases/tag/v1.0.1
+- 独立移植版 CUA 插件仓库：https://github.com/RHinvacation/dsh-remote-cua
+- 变更记录：见 [CHANGELOG.md](CHANGELOG.md)。

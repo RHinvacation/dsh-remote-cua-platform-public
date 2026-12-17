@@ -1,12 +1,12 @@
 #requires -PSEdition Core
 # 构建 Windows 原生安装程序（DSHRemoteCUA-Setup-<Version>.exe）
 # 依赖：Go 1.21+、dsh-cua-bridge.exe
-# 用法：pwsh -File build.ps1 [-BridgeExe <path>] [-Version 1.0.0] [-WindowsGUI]
+# 用法：pwsh -File build.ps1 [-BridgeExe <path>] [-Version 1.0.1] [-WindowsGUI]
 # 默认构建控制台子系统：GUI 模式启动后调用 FreeConsole 释放双击产生的控制台窗口；
 # --silent 模式可正常输出、等待退出，方便自动化部署。
 param(
   [string]$BridgeExe = '',
-  [string]$Version = '1.0.0',
+  [string]$Version = '1.0.1',
   [switch]$WindowsGUI
 )
 $ErrorActionPreference = 'Stop'

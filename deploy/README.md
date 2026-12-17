@@ -10,7 +10,7 @@
 export DSH_GATEWAY='wss://your-domain.example/device-gw'
 export DSH_DEVICE='linux-server-01'
 export DSH_TOKEN='<控制台生成的一次性配对token>'
-curl -fsSL 'https://api.github.com/repos/RHinvacation/dsh-remote-cua-platform-public/contents/deploy/bootstrap-linux.sh?ref=v1.0.0' \
+curl -fsSL 'https://api.github.com/repos/RHinvacation/dsh-remote-cua-platform-public/contents/deploy/bootstrap-linux.sh?ref=v1.0.1' \
   -H 'Accept: application/vnd.github.raw' | bash
 ```
 
@@ -39,7 +39,7 @@ go build -trimpath -ldflags "-s -w" -o ..\dist\win-x64\dsh-cua-bridge.exe .
 构建完成后可使用：
 
 - `deploy/windows/install-windows.ps1`：PowerShell 安装（复制 Bridge、写配置、ACL、登录自启）；
-- `deploy/windows/installer/`：原生 Win32 图形安装程序源码，`build.ps1 -BridgeExe <dsh-cua-bridge.exe路径>` 生成 `DSHRemoteCUA-Setup-1.0.0.exe`。
+- `deploy/windows/installer/`：原生 Win32 图形安装程序源码，`build.ps1 -BridgeExe <dsh-cua-bridge.exe路径>` 生成 `DSHRemoteCUA-Setup-1.0.1.exe`。
 
 ```powershell
 .\install-windows.ps1 -Gateway 'wss://your-domain.example/device-gw' -Device 'win-server-01' -Token '<配对token>'
