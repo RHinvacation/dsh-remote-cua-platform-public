@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "product": "dsh-remote-cua-platform",
+  "dshVersion": "0.3.0-rc.3",
+  "description": "Platform governance/hardening patches pinned to official DSH 0.3.0-rc.3. Account menu login hiding is intentionally handled by dsh-extras.js, not a core patch.",
+  "posts": [],
+  "files": [
+    {
+      "target": "node_modules/@deepseek-ai/dsh-official-bundles/lib/index.js",
+      "payload": "files/dsh-official-bundles/lib/index.js",
+      "officialSha256": "b2e24f93a3b30f88cab11e77310c938b9d78cece253090b21c6d37fe6dd6afb1",
+      "patchedSha256": "2952a57d27bad8c6d75f04b77e7de5f1839583b6e4d5eac8fc083007ec9cb509",
+      "originalBytes": 42787,
+      "patchedBytes": 42494
+    },
+    {
+      "target": "node_modules/@deepseek-ai/dsh-schedule/lib/index.js",
+      "payload": "files/dsh-schedule/lib/index.js",
+      "officialSha256": "0f088872a0f7295565b90c6eb7e93f6c5afd810b2904b41df795cecc0403c52f",
+      "patchedSha256": "94e63d13fec8c9b2ad6280f8b87ee2680c7c281f5fa9a95fbb8a12a70e9a570a",
+      "originalBytes": 121831,
+      "patchedBytes": 122925
+    },
+    {
+      "target": "node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js",
+      "payload": "files/dsh-plugin-manager/lib/index.js",
+      "officialSha256": "38c364fab0d24b29609878cd1d0538cee4c73482ef28947c763a5dd0a1080aca",
+      "patchedSha256": "e1c112bb8961612c7fe0db266e29c21656090a49f10d8d8ba091ad9ce5ce169a",
+      "originalBytes": 160490,
+      "patchedBytes": 165612
+    },
+    {
+      "target": "node_modules/@deepseek-ai/dsh-deepseek-chat-import/lib/client.js",
+      "payload": "files/dsh-deepseek-chat-import/lib/client.js",
+      "officialSha256": "8b49cc596fc2530a8e59f64a0a60916f263d3d147cb25daf2b794229e7f84461",
+      "patchedSha256": "9d727303fab6525beca2b045d76b1cac83656ab89cc134585bedadfeaa750e81",
+      "originalBytes": 82174,
+      "patchedBytes": 82170
+    },
+    {
+      "target": "node_modules/@deepseek-ai/dsh-deepseek-chat-import/lib/index.js",
+      "payload": "files/dsh-deepseek-chat-import/lib/index.js",
+      "officialSha256": "0d6d285cee84eed650e5bd17a6e504cb8f14084cccaa1c3794b6a86ea7d64ff1",
+      "patchedSha256": "df2128e29026a30c98d0a0d4e6861b4a1aaa7d527aeee276f50908d58829823b",
+      "originalBytes": 67883,
+      "patchedBytes": 67606
+    },
+    {
+      "target": "node_modules/@deepseek-ai/dsh-client-ui-connectors/lib/index.js",
+      "payload": "files/dsh-client-ui-connectors/lib/index.js",
+      "officialSha256": "8a7837167c8ce46916864ad94983c7d8e7616c0f94eda673e5d03716c85fe0a6",
+      "patchedSha256": "83fd9539409a3cbe58d00abc6f36179240edfa9be94dcaf7a1f918397ff48972",
+      "originalBytes": 61377,
+      "patchedBytes": 62275
+    }
+  ]
+}
