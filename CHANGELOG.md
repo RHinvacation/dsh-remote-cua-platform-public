@@ -9,6 +9,9 @@
   - targets the rc3 shared `@deepseek-ai/dsh-cua` runtime (updated computer-use skill/guidance and approval behavior).
 - Rebuilt Windows Bridge, `DSHRemoteCUA-Setup-1.0.1.exe`, Windows x64 package, source/server/web packages as v1.0.1.
 - Release scripts and bootstrap defaults now point to `v1.0.1`.
+- Full cloud DSH host upgraded from `0.3.0-rc.2` to `0.3.0-rc.3` (not only the CUA subpackage); six platform governance/hardening patches reapplied on rc3.
+- Optional official subagent plugins `@deepseek-ai/dsh-subagent-claude-code` and `@deepseek-ai/dsh-subagent-codex` upgraded to rc3 in admin, user and skeleton profiles; profile `pnpm-lock.yaml` regenerated with rc3 references.
+- Remote Linux X11 CUA provider metadata upgraded to `1.0.1` / rc3 dependencies.
 - The ported remote CUA plugin is also published as its own open-source repository: `RHinvacation/dsh-remote-cua`.
 
 ## v1.0.0 — 2026-12-16
