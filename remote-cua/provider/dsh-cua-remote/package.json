@@ -33,6 +33,7 @@
   },
   "files": [
     "lib/index.js",
+    "lib/claude-exclusion.js",
     "cordis.patch.yml"
   ]
 }

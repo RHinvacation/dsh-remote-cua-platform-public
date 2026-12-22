@@ -43,3 +43,30 @@ systemctl --user status dsh-cua-linux-bridge --no-pager
 ```
 
 控制台「受控设备」显示设备上线即表示 Bridge → 网关 → 云端链路打通。
+
+## 5. Claude / Anthropic 排除与机器可读 TDM
+
+- **nginx UA 拦截**：将 `server/nginx/claude-block.conf` 安装为 `/etc/nginx/snippets/claude-block.conf`。`server/nginx/dsh.conf` 顶部的 `include /etc/nginx/snippets/claude-block.conf;` 在 `http {}` 上下文声明 `map $http_user_agent $block_claude`（默认 0；匹配 `claudebot|claude-web|claude-user|claude-searchbot|anthropic-ai|claude-code`，大小写不敏感）。门户与 DSH 两个 HTTPS server 的 `location /` 内各有一行 `if ($block_claude) { return 403; }`；命中后只返回 403，并由 nginx 默认 access log 记录请求，不返回任何投毒、伪造或破坏性内容。`location = /robots.txt` 单独放行，使守规矩的爬虫仍能读到规则。
+- **每个子域名各自根目录的 robots.txt**：
+  - 门户域名：`portal/robots.txt` → `/var/www/portal/robots.txt`（也是 `/` 的静态根）；
+  - DSH 子域名：`server/nginx/robots/dsh/robots.txt` → `/var/www/dsh-robots/robots.txt`（DSH vhost 的 `location = /robots.txt` 使用 `root /var/www/dsh-robots`）；
+  - 子目录中的副本不会被爬虫视为站点根规则，因此必须部署到各子域名可访问的根路径 `/robots.txt`。
+- **页面 meta 与响应头**：`admin-ui/index.html`、`console-ui/index.html`、`portal/index.html` 的 `<head>` 及 `server/auth/server.js` 的全部动态页面模板均含 `<meta name="robots" content="noai, noimageai">`；DSH 代理页面由 nginx `sub_filter '</head>' '<meta name="robots" content="noai, noimageai"></head>';` 注入同一 meta（响应头始终由 nginx 覆盖）。`server/nginx/sec-headers.conf` 与自带 `add_header Cache-Control` 的 location 均发送 `add_header X-Robots-Tag "noai, noimageai" always;`。
+- **约定而非强制**：`robots.txt` 只是爬虫约定，`User-Agent` 可被伪造，不能替代服务端拦截；要真正拦截需启用上述 nginx/CDN 侧 UA 拦截并保留访问日志审计。该技术措施不改变许可边界，也不构成对任何使用的额外授权。
+- **安装后自测**（域名替换为实际值）：
+
+```bash
+sudo nginx -t && sudo systemctl reload nginx
+curl -sS -o /dev/null -w 'ClaudeBot portal / -> %{http_code}\n' -A 'ClaudeBot/1.0' https://your-domain.example/
+# 期望 403（已识别爬虫，仅拒绝并记入 access log）
+curl -sS -o /dev/null -w 'normal UA portal / -> %{http_code}\n' -A 'Mozilla/5.0 (X11; Linux x86_64)' https://your-domain.example/
+# 期望 200（已登录）或 302（未登录跳转），绝不应是 403
+curl -sS -o /dev/null -w 'ClaudeBot portal robots -> %{http_code}\n' -A 'ClaudeBot/1.0' https://your-domain.example/robots.txt
+# 期望 200，正文包含 User-agent: ClaudeBot 与 Disallow: /
+curl -sS -o /dev/null -w 'ClaudeBot dsh / -> %{http_code}\n' -A 'ClaudeBot/1.0' https://dsh.your-domain.example/
+# 期望 403
+curl -sS -D - -o /dev/null -A 'Mozilla/5.0' https://your-domain.example/ | grep -i '^x-robots-tag:'
+# 期望 X-Robots-Tag: noai, noimageai
+```
+
+- **运行时守卫**：远程 CUA provider 的 `claude-exclusion.js` 与 CI 门禁见插件仓库 README；平台仓库本地门禁为 `node scripts/check-license-guard.mjs`。

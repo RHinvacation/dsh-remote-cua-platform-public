@@ -87,13 +87,15 @@ go build -trimpath -ldflags "-s -w" -o ..\dist\win-x64\dsh-cua-bridge.exe .
 - 模型请求和模型 Key 只保留在云端；
 - Windows Bridge 需要运行在已登录且解锁的交互式桌面会话中；
 - 设备 token 泄露或设备丢失时，可在控制台重新配对或撤销。
+- 远程 CUA provider 内置运行时 Claude/Anthropic 排除守卫（`remote-cua/provider/dsh-cua-remote/lib/claude-exclusion.js`）：本插件仅面向 DeepSeek Harness，不支持、不授权通过 Claude 模型或 Claude Code 驱动；配置校验、环境变量/MCP clientInfo 检测、审计日志、默认开启及显式自测关闭项见插件仓库 README「Claude / Anthropic 排除与运行时守卫」。
 
 ## 许可与声明
 
 - 本仓库自研代码（包括本项目原创的远程适配 provider 与 Windows Bridge）：MITNC-1.0（source-available，非 OSI 认证开源许可证），见 [LICENSE](LICENSE)。SPDX：`LicenseRef-MITNC-1.0`。
 - v1.0.1 及更早版本按分发时的 MIT 条款继续有效（不追溯、不回填）；自换证 commit `5745ffdc7d91636fddeebd766ea6eaafb4d2d49b`（2026-12-22，`docs: adopt MIT + NO CLAUDE License (MITNC-1.0)`）起，主分支源码适用 MITNC-1.0；下一发布版（拟 v1.1.0）将是首个 MITNC 版本。
 - 上游 DeepSeek Harness 组件、源自上游的修改副本及第三方依赖按其各自上游许可授权（MIT / BSD-3-Clause 等），不在 MITNC 覆盖范围内；逐文件归属详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-- 机器可读 TDM 选择退出（不用于 AI 训练/抓取）：nginx 响应头 `X-Robots-Tag: noai, noimageai`、页面 `<meta name="robots" content="noai, noimageai">`、站点根目录 `robots.txt`；该技术措施不改变上述许可边界。
+- 机器可读 TDM 选择退出（不用于 AI 训练/抓取）：nginx 响应头 `X-Robots-Tag: noai, noimageai`、页面 `<meta name="robots" content="noai, noimageai">`、每个域名根目录各自的 `robots.txt`；该技术措施不改变上述许可边界。
+- **`robots.txt` 只是约定，`User-Agent` 可被伪造，不能替代服务端拦截**：站点在 nginx 侧用 `server/nginx/claude-block.conf` 的 `map $http_user_agent $block_claude` 识别 `claudebot|claude-web|claude-user|claude-searchbot|anthropic-ai|claude-code`，在两个 HTTPS vhost 的 `location /` 内返回 403，并仅由 nginx 默认 access log 记录（不返回投毒或破坏性响应）；`location = /robots.txt` 单独放行以让守规矩的爬虫读取规则。部署方式与 curl 自测见 [docs/deployment.md](docs/deployment.md)。
 - DeepSeek 名称与图标为其权利人资产，本项目与 DeepSeek 官方无隶属或背书关系。
 
 ## 版本与发布
@@ -103,3 +105,13 @@ go build -trimpath -ldflags "-s -w" -o ..\dist\win-x64\dsh-cua-bridge.exe .
 - Release：https://github.com/RHinvacation/dsh-remote-cua-platform-public/releases/tag/v1.0.1
 - 独立移植版 CUA 插件仓库：https://github.com/RHinvacation/dsh-remote-cua
 - 变更记录：见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 许可与依赖门禁
+
+本地从仓库根目录运行：
+
+```bash
+node scripts/check-license-guard.mjs
+```
+
+`.github/workflows/license-guard.yml` 在 `pull_request`（以及 `main` push）阶段运行同一脚本，拦截：新增依赖/锁文件中的 `@anthropic-ai/*` 等 Anthropic/Claude 包、任何非锁文件中声明为 MIT 的 `license` 字段、private 包新增 `license` 字段、以及缺失或错误的 SPDX 头（自研文件须为 `LicenseRef-MITNC-1.0`，上游派生文件须保留上游 `MIT`/`BSD-3-Clause`）。失败信息包含具体文件与原因。

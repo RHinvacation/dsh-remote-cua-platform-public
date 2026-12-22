@@ -20,6 +20,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { createUserMessage } from "@deepseek-ai/dsh-llm";
 import { isWsl } from "@deepseek-ai/dsh-native-command";
 import { writeFileAtomic } from "@deepseek-ai/dsh-atomic-write";
+import { enforceClaudeExclusion } from "./claude-exclusion.js";
 //#region lib/types/native-build.js
 /** Source-checkout compilation and installed Windows helper resolution. */
 /**
@@ -1129,9 +1130,20 @@ const inject = [
 	"subprocess",
 	"agents"
 ];
+/** Project guard: explicit self-test opt-out, audit path and optional config values checked at initialization. */
+const ClaudeExclusionConfig = Schema.object({
+	enabled: Schema.boolean().default(true),
+	auditLog: Schema.string().min(1),
+	baseURL: Schema.string(),
+	model: Schema.string(),
+	mcpClientInfo: Schema.string()
+});
 /** Validate platform configuration before locating and launching the helper. */
 const Config = Schema.object({
 	...CuaConfigFields,
+	baseURL: Schema.string(),
+	model: Schema.string(),
+	claudeExclusion: ClaudeExclusionConfig.default({}),
 	inputGap: InputGapConfig,
 	timeoutMs: CuaConfigFields.timeoutMs.default(6e4),
 	connectTimeoutMs: CuaConfigFields.connectTimeoutMs.default(6e5),
@@ -1155,6 +1167,7 @@ const Config = Schema.object({
 * @returns Completion after preparation and reversible registrations.
 */
 async function apply(ctx, config) {
+	enforceClaudeExclusion({ config });
 	const host = "remote";
 	if (config.helperPath !== void 0 && !isAbsolute(config.helperPath)) throw new Error("Windows CUA helperPath must be absolute");
 	const controller = new AbortController();

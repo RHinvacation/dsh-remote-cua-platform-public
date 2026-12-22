@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+name: License and dependency guard
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  mitnc-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js (no dependency install or cache)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run MITNC-1.0 license and dependency guard
+        run: node scripts/check-license-guard.mjs

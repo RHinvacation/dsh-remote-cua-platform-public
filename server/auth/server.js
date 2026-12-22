@@ -2865,7 +2865,7 @@ function portalActions(o) {
 
 function gatePage(o) {
   o = o || {};
-  return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
+  return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noai, noimageai">'
     + '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(o.title || '') + '</title>'
     + FAVICON_LINKS
     + '<style>' + GATE_CSS + '</style>' + (o.headExtra || '') + '</head><body><div class="wrap">'
@@ -2907,7 +2907,7 @@ const GRANT_SUBMIT_SCRIPT = `
 `;
 
 function page(title, body) {
-  return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+  return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noai, noimageai">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
 ${FAVICON_LINKS}
 <style>${CSS}</style></head><body>${body}</body></html>`;
@@ -3233,7 +3233,7 @@ const server = http.createServer(async (req, res) => {
           '.then(function(x){done(x.ok?"已删除":(x.j.error||"删除失败"),x.ok);dl.disabled=false;})',
           '.catch(function(){m.textContent="删除失败";dl.disabled=false;});};',
         ].join('');
-        return send(res, 200, '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
+        return send(res, 200, '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noai, noimageai">'
           + '<meta name="viewport" content="width=device-width,initial-scale=1"><title>我的 API Key</title>'
           + FAVICON_LINKS
           + '<style>' + PAGE_CSS + '</style></head><body><div class="box">' + kbody + '</div>'
@@ -3312,7 +3312,7 @@ const server = http.createServer(async (req, res) => {
         '.catch(function(){m.textContent="删除失败";dl.disabled=false;});};',
       ].join('');
 
-      return send(res, 200, '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
+      return send(res, 200, '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noai, noimageai">'
         + '<meta name="viewport" content="width=device-width,initial-scale=1"><title>我的控制台</title>'
         + FAVICON_LINKS
         + '<style>' + PAGE_CSS + '</style></head><body><div class="box">' + body + '</div>'
