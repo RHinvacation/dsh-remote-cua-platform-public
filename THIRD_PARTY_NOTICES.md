@@ -1,8 +1,8 @@
 # Third-Party Notices / 第三方开源声明
 
-This repository contains original code by RHinvacation as well as modified portions of open-source projects and dependency declarations. The MIT license in [LICENSE](LICENSE) applies to the original code in this repository; third-party components remain under their respective licenses.
+This repository contains original code by RHinvacation as well as modified portions of open-source projects and dependency declarations. The MIT + NO CLAUDE License (MITNC-1.0, SPDX: `LicenseRef-MITNC-1.0`) in [LICENSE](LICENSE) applies to the original code by RHinvacation in this repository. It is source-available, not an OSI-approved open-source license, and excludes Anthropic, PBC and its Affiliates as defined therein. Third-party components, upstream code and modified copies identified below remain under their respective licenses; MITNC-1.0 does not alter those licenses.
 
-本仓库包含 RHinvacation 的自研代码，以及对部分开源项目的修改副本与依赖。根目录 [LICENSE](LICENSE) 的 MIT 许可适用于本仓库自研代码；第三方组件仍适用各自原有许可。
+本仓库包含 RHinvacation 的自研代码，以及对部分开源项目的修改副本与依赖。根目录 [LICENSE](LICENSE) 的 MIT + NO CLAUDE License (MITNC-1.0，SPDX：`LicenseRef-MITNC-1.0`) 适用于本仓库中 RHinvacation 的自研代码。该许可为 source-available，并非 OSI 认可的开源许可，并按其中定义排除 Anthropic, PBC 及其关联方。第三方组件、上游代码及下文列出的修改副本仍适用各自原有许可，MITNC-1.0 不改变这些许可。
 
 ## 1. DeepSeek Harness and DeepSeek packages
 

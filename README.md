@@ -90,8 +90,8 @@ go build -trimpath -ldflags "-s -w" -o ..\dist\win-x64\dsh-cua-bridge.exe .
 
 ## 许可与声明
 
-- 本仓库自研代码采用 [MIT License](LICENSE)。
-- 项目中使用的 DeepSeek Harness 上游代码及官方包、React / Vite / Node.js / Go 等依赖的许可与声明，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 本仓库自研代码采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（SPDX：`LicenseRef-MITNC-1.0`）：对除 Anthropic, PBC 及其关联方之外的任何人授予 MIT 式宽松许可，并保留针对 Excluded Party 的全部权利。该许可属于 source-available，并非 OSI 认可的开源许可。
+- 项目中使用的 DeepSeek Harness 上游代码及官方包、React / Vite / Node.js / Go 等第三方组件仍适用各自原有许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)；MITNC-1.0 不改变第三方组件的许可。
 - DeepSeek 名称与图标为其权利人资产，本项目与 DeepSeek 官方无隶属或背书关系。
 
 ## 版本与发布

@@ -1,5 +1,9 @@
 # Changelog
 
+## License update — 2026-12-22
+
+- Original code in this repository is now licensed under the **MIT + NO CLAUDE License (MITNC-1.0, SPDX: `LicenseRef-MITNC-1.0`)**, copyright 2026 RHinvacation. Upstream/third-party components remain under their original licenses; see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+
 ## v1.0.1 — 2026-12-17
 
 - Remote Windows CUA upgraded to official DeepSeek Harness **0.3.0-rc.3**:
