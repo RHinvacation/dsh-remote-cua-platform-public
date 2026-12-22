@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 import { useEffect, useState } from 'react';
 import { Routes, Route, NavLink, Navigate, useLocation } from 'react-router-dom';
 import Overview from './pages/Overview.jsx';

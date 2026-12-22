@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 import { useEffect, useState } from 'react';
 import { Sheet, deviceOf, fmtFull } from '../ui.jsx';
 

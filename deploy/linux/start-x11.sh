@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # Minimal virtual X11 desktop for headless Linux servers: Xvfb + openbox + xterm.
 # Installed and managed by systemd unit dsh-cua-x11.service.
 set -euo pipefail

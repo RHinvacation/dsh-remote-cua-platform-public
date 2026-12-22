@@ -2,7 +2,14 @@
 
 ## License update — 2026-12-22
 
-- Original code in this repository is now licensed under the **MIT + NO CLAUDE License (MITNC-1.0, SPDX: `LicenseRef-MITNC-1.0`)**, copyright 2026 RHinvacation. Upstream/third-party components remain under their original licenses; see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+- **License switch effective date:** 2026-12-22 (Asia/Shanghai).
+- **Relicensing commit:** `5745ffdc7d91636fddeebd766ea6eaafb4d2d49b` — `docs: adopt MIT + NO CLAUDE License (MITNC-1.0)`. This follow-up commit completes the version-boundary record, per-file SPDX classification and machine-readable TDM opt-out; it does not rewrite history or backfill releases.
+- **Last MIT version:** v1.0.1 (and earlier releases remain under the MIT License under which they were distributed; not retroactive, not backfilled).
+- **First MITNC version (planned):** v1.1.0.
+- **Version boundary:** v1.0.1 and earlier remain under MIT as distributed; from the relicensing commit onward, the `main` branch is licensed under MITNC-1.0; the next release (planned v1.1.0) will be the first MITNC version.
+- Original code by RHinvacation is licensed under the **MIT + NO CLAUDE License (MITNC-1.0, SPDX: `LicenseRef-MITNC-1.0`)**, copyright 2026 RHinvacation. MITNC-1.0 is source-available, not an OSI-approved open-source license. Upstream-derived files and third-party components remain under their original licenses (MIT / BSD-3-Clause etc.); see `THIRD_PARTY_NOTICES.md`.
+- Self-developed source files carry `SPDX-License-Identifier: LicenseRef-MITNC-1.0`; upstream-derived files carry their own upstream `SPDX-License-Identifier: MIT` and are excluded from MITNC-1.0. Patch payload headers changed only by SPDX comments; their `patchedSha256` and `patchedBytes` values in `patches/dsh/0.3.0-rc.3/manifest.json` were updated accordingly.
+- Machine-readable TDM opt-out added: nginx `X-Robots-Tag "noai, noimageai" always`, HTML `<meta name="robots" content="noai, noimageai">`, and `portal/robots.txt` for AI training/crawling user agents.
 
 ## v1.0.1 — 2026-12-17
 

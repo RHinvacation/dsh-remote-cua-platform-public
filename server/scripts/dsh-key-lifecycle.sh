@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # 站长 key 的生命周期管理：与授权同生共死
 # 用法：
 #   dsh-key-lifecycle.sh set-master <sk-xxx>   # 存站长 key（root 600）

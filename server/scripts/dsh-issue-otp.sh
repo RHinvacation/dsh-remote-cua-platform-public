@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # 签发登录验证码（管理员代发）：dsh-issue-otp.sh <email> <code> [分钟]
 set -eu
 EMAIL="${1:?usage: dsh-issue-otp.sh <email> <code> [minutes]}"

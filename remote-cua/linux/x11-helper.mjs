@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 /*
  * DSH Remote CUA — Linux X11 native helper (JSONL stdio protocol).
  * MVP: X11 via xdotool / xprop / xwininfo / ffmpeg x11grab. No model key, no network listener.

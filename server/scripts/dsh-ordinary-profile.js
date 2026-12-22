@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 /*
  * Per-user ordinary DSH profile safety/ownership helper.
  * Run as the instance's unprivileged OS user before `dsh web` starts.

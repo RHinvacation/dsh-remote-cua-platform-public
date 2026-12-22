@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // DSH Remote CUA Bridge - Windows 安装程序
 // 原生 Win32 GUI + 静默安装模式；施工时嵌入压缩后的 dsh-cua-bridge.exe。
 // 构建：见同目录 build.ps1（需要 Go 1.21+ 与 dsh-cua-bridge.exe）。

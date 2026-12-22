@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # Remote Linux X11 CUA provider. Enable official CUA runtime, replace the
 # Windows remote row if that bundle is also installed, and insert this
 # provider inside the cua-runtime group.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Upstream-derived from @deepseek-ai/dsh-schedule@0.3.0-rc.3 (MIT); modified copy, not covered by MITNC-1.0. See THIRD_PARTY_NOTICES.md.
 import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
 import { inspect, isDeepStrictEqual } from "node:util";

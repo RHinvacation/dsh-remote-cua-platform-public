@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 'use strict';
 /**
  * dsh-auth v2 —— 邮箱验证码登录 + 注册审核 + 管理后台

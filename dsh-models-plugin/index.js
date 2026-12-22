@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 /** Host half of the models-settings bundle.
  *
  * Also enforces the site's full-access authorization policy for ordinary users:

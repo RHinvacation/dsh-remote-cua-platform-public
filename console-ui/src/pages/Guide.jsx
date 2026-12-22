@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { startTour, RELEASE_LABEL, RELEASE_HIGHLIGHTS } from '../tour.js';

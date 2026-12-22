@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # 把用户的 API key 注入成实例的环境变量（不落进用户 HOME）
 # 用法：dsh-set-key.sh <email> <api-key>
 set -eu

@@ -8,7 +8,7 @@
     ".": "./lib/index.js",
     "./package.json": "./package.json"
   },
-  "license": "SEE LICENSE IN ../../../LICENSE",
+  "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
     "zod": "4.6.6",
     "@deepseek-ai/dsh-cua": "0.3.0-rc.3",

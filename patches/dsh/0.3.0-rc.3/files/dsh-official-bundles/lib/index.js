@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Upstream-derived from @deepseek-ai/dsh-official-bundles@0.3.0-rc.3 (MIT); modified copy, not covered by MITNC-1.0. See THIRD_PARTY_NOTICES.md.
 //#region lib/types/bundles.js
 /** The bundle package names the dsh installation selects, offers, installs on demand, or retires. */
 /** The shipped profile templates auto-initialized on first use, by name. */

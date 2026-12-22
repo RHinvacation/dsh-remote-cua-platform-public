@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Upstream-derived from @deepseek-ai/dsh-deepseek-chat-import@0.3.0-rc.3 (MIT); modified copy, not covered by MITNC-1.0. See THIRD_PARTY_NOTICES.md.
 import { createHash, randomUUID } from "node:crypto";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ACT_BAD, ACT_NAME, actDetail, fmtDate, fmtFull } from '../ui.jsx';

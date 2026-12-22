@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Upstream-derived from @deepseek-ai/dsh-plugin-manager@0.3.0-rc.3 (MIT); modified copy, not covered by MITNC-1.0. See THIRD_PARTY_NOTICES.md.
 import { randomUUID } from "node:crypto";
 import { existsSync, globSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { mkdir, mkdtemp, open, readFile, rm } from "node:fs/promises";

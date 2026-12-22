@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 /*
  * DSH Remote CUA — Linux green bridge.
  * Outbound-only WSS to the cloud device gateway; runs the local X11 native helper

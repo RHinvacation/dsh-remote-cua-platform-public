@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 #requires -PSEdition Core
 # 构建 Windows 原生安装程序（DSHRemoteCUA-Setup-<Version>.exe）
 # 依赖：Go 1.21+、dsh-cua-bridge.exe

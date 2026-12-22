@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 /*
  * Linux-side stdio proxy used as helperPath by the remote Windows CUA provider.
  * Bridges the official helper protocol (readiness frame, stdin/stdout pipes)

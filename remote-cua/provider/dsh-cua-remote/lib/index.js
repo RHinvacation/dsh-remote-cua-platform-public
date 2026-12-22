@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Upstream-derived from @deepseek-ai/dsh-cua-windows@0.3.0-rc.3/lib/index.js (MIT); remote-transport modifications only; not covered by MITNC-1.0. See THIRD_PARTY_NOTICES.md.
 import { dirname, isAbsolute, join, resolve, win32 } from "node:path";
 import { fileURLToPath } from "node:url";
 import Schema from "@deepseek-ai/schemastery";

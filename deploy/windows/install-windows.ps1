@@ -1,4 +1,5 @@
-﻿# DSH Remote CUA Bridge - Windows Server / Windows 10/11 一键部署脚本
+﻿# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# DSH Remote CUA Bridge - Windows Server / Windows 10/11 一键部署脚本
 # 兼容 Windows PowerShell 5.1 与 PowerShell 7。
 # 用法（管理员 PowerShell）：
 #   .\install-windows.ps1 -Gateway 'wss://your-domain.example/device-gw' -Device 'win-server-01' -Token '<pairing-token>'

@@ -90,13 +90,16 @@ go build -trimpath -ldflags "-s -w" -o ..\dist\win-x64\dsh-cua-bridge.exe .
 
 ## 许可与声明
 
-- 本仓库自研代码采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（SPDX：`LicenseRef-MITNC-1.0`）：对除 Anthropic, PBC 及其关联方之外的任何人授予 MIT 式宽松许可，并保留针对 Excluded Party 的全部权利。该许可属于 source-available，并非 OSI 认可的开源许可。
-- 项目中使用的 DeepSeek Harness 上游代码及官方包、React / Vite / Node.js / Go 等第三方组件仍适用各自原有许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)；MITNC-1.0 不改变第三方组件的许可。
+- 本仓库自研代码（包括本项目原创的远程适配 provider 与 Windows Bridge）：MITNC-1.0（source-available，非 OSI 认证开源许可证），见 [LICENSE](LICENSE)。SPDX：`LicenseRef-MITNC-1.0`。
+- v1.0.1 及更早版本按分发时的 MIT 条款继续有效（不追溯、不回填）；自换证 commit `5745ffdc7d91636fddeebd766ea6eaafb4d2d49b`（2026-12-22，`docs: adopt MIT + NO CLAUDE License (MITNC-1.0)`）起，主分支源码适用 MITNC-1.0；下一发布版（拟 v1.1.0）将是首个 MITNC 版本。
+- 上游 DeepSeek Harness 组件、源自上游的修改副本及第三方依赖按其各自上游许可授权（MIT / BSD-3-Clause 等），不在 MITNC 覆盖范围内；逐文件归属详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 机器可读 TDM 选择退出（不用于 AI 训练/抓取）：nginx 响应头 `X-Robots-Tag: noai, noimageai`、页面 `<meta name="robots" content="noai, noimageai">`、站点根目录 `robots.txt`；该技术措施不改变上述许可边界。
 - DeepSeek 名称与图标为其权利人资产，本项目与 DeepSeek 官方无隶属或背书关系。
 
 ## 版本与发布
 
 - 当前版本：**v1.0.1**（2026-12-17），远程 CUA 适配升级到官方 DSH `0.3.0-rc.3`；
+- v1.0.1 是最后一个 MIT 版本；下一发布版（拟 **v1.1.0**）将是首个 MITNC-1.0 版本；
 - Release：https://github.com/RHinvacation/dsh-remote-cua-platform-public/releases/tag/v1.0.1
 - 独立移植版 CUA 插件仓库：https://github.com/RHinvacation/dsh-remote-cua
 - 变更记录：见 [CHANGELOG.md](CHANGELOG.md)。

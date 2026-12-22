@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # DSH Remote CUA — Linux X11 green bridge installer (per-user, no root required).
 # Usage:
 #   ./install-linux-bridge.sh --config /path/to/bridge.json [--display :0] [--xauthority ~/.Xauthority] [--no-systemd]

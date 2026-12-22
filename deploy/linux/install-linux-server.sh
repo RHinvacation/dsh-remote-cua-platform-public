@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # DSH Remote CUA Bridge - Linux Server 一键部署脚本（受控端 Bridge + 可选虚拟 X11 桌面）
 # 适用：Ubuntu / Debian / Ubuntu Server / UOS 等 Linux；需 root（sudo）。
 # 默认安装为 systemd 系统服务 dsh-cua-linux-bridge.service；

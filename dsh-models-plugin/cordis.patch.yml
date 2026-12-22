@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # 用本站的只读模型设置页替换 DSH 原生「设置 → 模型」页面（原生可编辑 Key / 添加提供商入口不再加载）
 - id: ui-settings-models
   disabled: true

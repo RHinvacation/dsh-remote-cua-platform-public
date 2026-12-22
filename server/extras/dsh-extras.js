@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 /* DSH extras —— 侧栏用量/密钥来源卡片 + 次数用完申请对话框
  * 由 dsh-auth 提供，nginx 在 DSH 页面 </body> 前注入 <script src="/dsh-extras.js" defer>。
  * 数据来自同源 /auth-api/my/dsh-status；申请提交到 /auth-api/grant/request。

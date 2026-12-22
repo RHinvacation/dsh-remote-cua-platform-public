@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 /* 控制台新手教程 / 新功能速览的配置与触发入口 */
 
 export const RELEASE_VERSION = '2026.12.16';

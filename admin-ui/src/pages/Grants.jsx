@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 import { useEffect, useRef, useState } from 'react';
 import { useApi, postJson } from '../api.js';
 import { useDragClose } from '../sheet.js';

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 import { useEffect, useMemo, useState } from 'react';
 import { ACT_BAD, ACT_GROUPS, ACT_NAME, actDetail, actGroup, deviceOf, Dropdown, fmtFull, Sheet } from '../ui.jsx';
 

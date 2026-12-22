@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Fixed entry: 302 to the current dsh web token URL on this host."""
 import http.server
 import os

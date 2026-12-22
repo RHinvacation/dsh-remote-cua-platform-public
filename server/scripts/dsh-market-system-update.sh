@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # System-backend controlled update of the plugin market application and its pin.
 #
 # Usage (root only):

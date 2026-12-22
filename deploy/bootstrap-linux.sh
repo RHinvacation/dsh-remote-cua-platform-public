@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # DSH Remote CUA Platform - Linux Server 受控端一键部署引导
 # 通过一键命令以 curl ... | bash 执行（以当前用户下载，再用 sudo 调用安装脚本）；
 # 下载 GitHub Release 中的 Linux 发布包并调用安装脚本。

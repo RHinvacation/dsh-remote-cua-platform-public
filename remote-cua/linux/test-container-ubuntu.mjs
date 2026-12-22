@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 /* Generic non-deepin X11 regression: run inside Ubuntu 24.04 + Xvfb + openbox + xterm. */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';

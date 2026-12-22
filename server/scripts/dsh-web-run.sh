@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 export PATH=/usr/local/bin:/usr/bin:/bin
 export HOME=/home/dsh
 cd /home/dsh

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 /*
  * Remote Linux X11 CUA provider. Uses the official dsh-cua authorization/tool
  * runtime (installCua), with a native JSONL channel tunneled to a paired Linux

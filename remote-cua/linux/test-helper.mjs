@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 import { spawn } from 'node:child_process';
 const helper = process.env.X11_HELPER || '/home/deepin/x11-helper.mjs';
 const p = spawn(process.execPath, [helper], { env: { ...process.env, DISPLAY: process.env.DISPLAY || ':0', XAUTHORITY: process.env.XAUTHORITY || '/home/deepin/.Xauthority' }, stdio: ['pipe', 'pipe', 'inherit'] });

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Derived from the upstream DSH bundle integration shape; not covered by MITNC-1.0. See THIRD_PARTY_NOTICES.md.
 # Remote Windows CUA on the Linux control plane:
 # enable official CUA runtime, keep the official Windows provider disabled, and
 # insert our remote provider inside the cua-runtime group so it shares the

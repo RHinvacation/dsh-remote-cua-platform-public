@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 /*
  * Root-only switch for a DSH profile: select the remote CUA provider
  * (windows | linux) in that Linux user's web profile. Both provider packages

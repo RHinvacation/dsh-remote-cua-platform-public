@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # 单用户实例启动器（参数：系统用户名）
 set -eu
 U="${1:?usage: dsh-user-run.sh <unix-user>}"

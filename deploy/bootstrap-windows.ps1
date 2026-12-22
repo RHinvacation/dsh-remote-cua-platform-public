@@ -1,4 +1,5 @@
-﻿# DSH Remote CUA Platform - Windows Server / Windows 10/11 受控端一键部署引导
+﻿# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# DSH Remote CUA Platform - Windows Server / Windows 10/11 受控端一键部署引导
 # 由 PowerShell 一键命令通过 iex 执行（兼容 Windows PowerShell 5.1 / PowerShell 7）。
 # 环境变量：
 #   DSH_GATEWAY / DSH_DEVICE / DSH_TOKEN  必填：云端网关地址、设备 ID、一次性配对 token

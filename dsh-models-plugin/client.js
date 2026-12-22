@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 window.__ModuleLoader__.load({
   id: '@dxw/dsh-models-settings',
   factory: function (require) {

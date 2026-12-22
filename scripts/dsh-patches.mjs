@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // Version-pinned platform patch manager for official DeepSeek Harness installations.
 // Usage:
 //   node scripts/dsh-patches.mjs verify --version 0.3.0-rc.3 [--dsh-root /usr/local/lib/node_modules/@deepseek-ai/dsh]

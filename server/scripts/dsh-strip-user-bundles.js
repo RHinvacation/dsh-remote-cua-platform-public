@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 const fs = require('fs');
 const p = process.argv[2];
 if (!p) { console.error('usage: dsh-strip-user-bundles.js <package.json>'); process.exit(2); }

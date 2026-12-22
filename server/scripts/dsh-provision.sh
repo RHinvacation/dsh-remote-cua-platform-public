@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # 为一个用户准备独立 DSH 实例：建系统用户 + 独立 HOME + 独立端口 + 权限等级
 # 用法：dsh-provision <email> [level 1|2|3]
 set -eu

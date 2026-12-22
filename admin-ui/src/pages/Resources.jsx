@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 import { useEffect, useRef, useState } from 'react';
 import Select from '../components/Select.jsx';
 

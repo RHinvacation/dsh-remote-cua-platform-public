@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 import { useState } from 'react';
 import { useApi } from '../api.js';
 
